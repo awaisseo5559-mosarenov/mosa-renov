@@ -1,0 +1,20 @@
+/* Devis peinture : un nuancier s'ouvre en éventail, puis se referme. */
+.v-nuancier { background: #eef1f2; animation: partir 0.65s cubic-bezier(0.6, 0, 0.8, 0.4) 1.8s both; --vers: translateX(105%); }
+.v-nuancier i { position: absolute; left: 50%; bottom: 14%; width: 15vmin; height: 46vmin; margin-left: -7.5vmin; border: 0.7vmin solid #fff; border-bottom-width: 7vmin; border-radius: 0.8vmin; background: var(--c); box-shadow: 0 0.6vmin 2vmin -1vmin rgb(15 27 45 / 0.5); transform-origin: 50% 94%; transform: rotate(calc((var(--i) - 3) * 14deg)); animation: eventail 1s cubic-bezier(0.3, 0.8, 0.2, 1) 0.3s backwards; }
+@keyframes eventail { from { transform: rotate(-42deg); } }
+/* Devis salle de bain : le relevé de la pièce se dessine, avec ses cotes. */
+.v-releve { animation: effacer 0.45s ease 2.05s both; }
+.v-releve .fond { fill: #f3f5f3; }
+.v-releve path { fill: none; stroke: #1c3f94; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 100 100; animation: tracer 0.6s cubic-bezier(0.5, 0, 0.3, 1) calc(0.15s + var(--i) * 0.2s) both; }
+.v-releve path:nth-of-type(n + 6) { stroke: #c9924e; stroke-width: 2.4; }
+.ligne-devis { transition: transform 0.4s var(--lent); animation: ligne-entre 0.45s var(--lent) both; }
+@keyframes ligne-entre { from { opacity: 0; } }
+.banc .pb-verdict p b { font-weight: 600; }
+/* Conseils : une page blanche se tourne et découvre la photo. */
+.v-page { perspective: 160vmin; animation: effacer 0.01s 1.35s both; }
+.v-page i { position: absolute; inset: 0; background: linear-gradient(90deg, #dfe5e7, #fdfdfb 14%); transform-origin: 0 50%; backface-visibility: hidden; animation: tourner 1s cubic-bezier(0.55, 0, 0.3, 1) 0.3s both; }
+@keyframes tourner { to { transform: rotateY(-92deg); } }
+/* Accueil des conseils : des lignes s'écrivent sur la page, puis elle glisse. */
+.v-cahier { background: #fdfdfb; animation: partir 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) 1.7s both; --vers: translateX(-105%); }
+.v-cahier i { position: absolute; left: 12%; top: calc(18% + var(--i) * 11%); height: 3px; width: var(--w); background: #1c3f94; transform-origin: 0 50%; animation: ecrire-cahier 0.3s ease-out calc(0.2s + var(--i) * 0.19s) both; }
+@keyframes ecrire-cahier { from { transform: scaleX(0); } }

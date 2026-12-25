@@ -1,0 +1,30 @@
+/* Où nous travaillons : texte propre à la page, départements, carte à facettes */
+.region { padding: var(--vide) var(--m); display: grid; gap: 2.5rem; background: var(--craie); }
+.region h2 { margin-bottom: 1.1rem; max-width: 15em; }
+.region-texte > p { max-width: 36rem; }
+.region ul { margin-top: 1.6rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; max-width: 36rem; }
+.region + .faq { padding-top: var(--vide); }
+.region a { display: block; padding-block: 0.7rem; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--zinc-clair); transition: color 0.2s, border-color 0.2s; }
+.region a:hover { color: var(--trait); border-color: var(--trait); }
+.region svg { width: 100%; max-width: 38rem; height: auto; justify-self: center; overflow: visible; }
+.region polygon { fill: #d5dde3; stroke: var(--craie); stroke-width: 2.5; stroke-linejoin: round; transition: fill 0.3s; }
+.region [data-d="77"] polygon { fill: #dfe5e8; } .region [data-d="78"] polygon { fill: #ccd7e0; } .region [data-d="95"] polygon { fill: #dbe2e6; } .region [data-d="92"] polygon { fill: #a9bde3; } .region [data-d="93"] polygon { fill: #bccae4; } .region [data-d="94"] polygon { fill: #b2c3e3; }
+.region svg [data-d="75"] polygon { fill: var(--trait); }
+.region text { font: 400 25px var(--titre); text-anchor: middle; fill: var(--encre); transition: fill 0.3s; }
+.region :is([data-d="92"], [data-d="93"], [data-d="94"]) text { font-size: 15px; } .region svg [data-d="75"] text { font-size: 15px; fill: #fff; }
+.region:has(li[data-d="75"] a:is(:hover, :focus-visible)) svg [data-d="75"] polygon { fill: var(--chene); }
+.region:has(li[data-d="77"] a:is(:hover, :focus-visible)) svg [data-d="77"] polygon { fill: var(--chene); }
+.region:has(li[data-d="78"] a:is(:hover, :focus-visible)) svg [data-d="78"] polygon { fill: var(--chene); }
+.region:has(li[data-d="91"] a:is(:hover, :focus-visible)) svg [data-d="91"] polygon { fill: var(--chene); }
+.region:has(li[data-d="92"] a:is(:hover, :focus-visible)) svg [data-d="92"] polygon { fill: var(--chene); }
+.region:has(li[data-d="93"] a:is(:hover, :focus-visible)) svg [data-d="93"] polygon { fill: var(--chene); }
+.region:has(li[data-d="94"] a:is(:hover, :focus-visible)) svg [data-d="94"] polygon { fill: var(--chene); }
+.region:has(li[data-d="95"] a:is(:hover, :focus-visible)) svg [data-d="95"] polygon { fill: var(--chene); }
+@media (min-width: 900px) { .region { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; } }
+@supports (animation-timeline: view()) {
+  [data-anim="oui"] .region g { animation: poser-dep linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--o) * 5%) cover calc(22% + var(--o) * 2%); transform-box: fill-box; transform-origin: 50% 50%; }
+}
+@keyframes poser-dep { from { opacity: 0; transform: translateY(26px) scale(0.9); } }
+@media (max-width: 480px) { .region ul { column-gap: 1.1rem; } .region a { font-size: 0.95rem; letter-spacing: -0.01em; } }
+/* Après une section de même fond, une seule marge suffit */
+:is(.zones, .volumes, .ecarts--clair, .paris--inverse) + .region { padding-top: 0; }

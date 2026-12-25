@@ -1,0 +1,34 @@
+.article-date { font-size: 0.95rem !important; color: var(--gris); }
+.article { padding: var(--vide) var(--m); display: grid; gap: 2.5rem; }
+.article-sommaire p { font-weight: 600; margin-bottom: 0.8rem; }
+.article-sommaire ol { list-style: none; display: grid; gap: 0.15rem; }
+.article-sommaire a { display: block; padding: 0.35rem 0; color: var(--gris); text-decoration: none; line-height: 1.35; }
+.article-sommaire a:hover { color: var(--trait); text-decoration: underline; text-underline-offset: 0.2em; }
+.article-corps { max-width: 44rem; min-width: 0; }
+.article-corps section { scroll-margin-top: calc(var(--entete) + 1.5rem); }
+.article-corps section + section { margin-top: clamp(2.75rem, 4.5vw, 4.25rem); }
+.article-corps h2 { font-size: clamp(1.85rem, 2.7vw, 2.6rem); margin-bottom: 1.1rem; text-wrap: balance; }
+.article-corps p, .article-corps dd { font-size: 1.125rem; line-height: 1.62; }
+.article-corps p + p, .article-corps p + dl, .article-corps dl + p, .article-corps blockquote + p, .article-corps p + blockquote { margin-top: 1.1rem; }
+.article-corps dl { display: grid; gap: 1.15rem; } .article-corps dl + p { margin-top: 1.6rem; }
+.article-corps dt { font-weight: 600; font-size: 1.125rem; }
+.article-corps a { color: var(--trait); font-weight: 500; }
+.article-lettre { background: var(--craie); padding: clamp(1.4rem, 3vw, 2.4rem); }
+.article-lettre p { font-size: 1.0625rem; }
+.article-corps .article-sources { margin-top: 3rem; font-size: 0.95rem; }
+@media (min-width: 900px) {
+  .article { grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.6fr); gap: clamp(3rem, 6vw, 6rem); }
+  .article-sommaire { position: sticky; top: calc(var(--entete) + 2rem); align-self: start; }
+}
+/* Accueil des conseils */
+.numeros { padding: var(--vide) var(--m); }
+.numeros ul { list-style: none; display: grid; gap: clamp(2.25rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem); }
+.numeros a { display: block; text-decoration: none; color: inherit; }
+.numeros figure { overflow: hidden; aspect-ratio: 3 / 2; }
+.numeros img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--lent); }
+.numeros a:hover img { scale: 1.04; }
+.numeros h3 { font: 400 clamp(1.5rem, 2vw, 2rem)/1.14 var(--titre); letter-spacing: -0.018em; margin: 1.1rem 0 0.5rem; text-wrap: balance; }
+.numeros a:hover h3 { color: var(--trait); }
+.numeros li p { max-width: 30rem; }
+@media (min-width: 640px) { .numeros ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .numeros ul { grid-template-columns: repeat(3, 1fr); } }

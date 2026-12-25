@@ -1,0 +1,241 @@
+import { A, BOIS, D77, D78, D91, D92, D93, D94, D95, L, MACON, R, X, Z } from "@/content/liens";
+import { zone } from "@/lib/zone";
+
+const ZI = "/zones-intervention/", MAISON = R + "renovation-maison/", E = "/metiers/renovation-energetique/", EXT = "/extension-maison/", COMB = EXT + "amenagement-combles/", VER = EXT + "veranda/", SUR = EXT + "surelevation/", FAC = X + "ravalement-facade/", TOIT = X + "toiture/", PAC = "/metiers/plomberie-chauffage/pompe-a-chaleur/", LOFT = A + "renovation-loft-paris/", ANC = A + "renovation-appartement-ancien/", HUM = MACON + "traitement-humidite/";
+const BB = D92 + "boulogne-billancourt/", CB = D92 + "courbevoie/", IS = D92 + "issy-les-moulineaux/", NE = D92 + "neuilly-sur-seine/", LE = D92 + "levallois-perret/", VI = D94 + "vincennes/", SM = D94 + "saint-mande/", SMF = D94 + "saint-maur-des-fosses/", VE = D78 + "versailles/", SG = D78 + "saint-germain-en-laye/";
+
+export const d92 = zone({
+  chemin: D92, dans: "dans les Hauts-de-Seine", ordre: 1,
+  meta: ["Entreprise rénovation 92, Hauts-de-Seine | Mosa Renov", "Entreprise de rénovation dans le 92 : Boulogne, Neuilly, Levallois, Issy, Courbevoie, Rueil. Appartements, maisons, meulières. Devis gratuit, à votre budget."],
+  court: "Hauts-de-Seine (92)", h1: "Entreprise de rénovation dans les Hauts-de-Seine (92)",
+  intro: "Une entreprise de rénovation dans le 92 doit savoir passer d’un haussmannien de Neuilly à une meulière de Sceaux dans la même semaine. Mosa Renov rénove appartements et maisons dans tous les Hauts-de-Seine, comme à Paris et dans toute l’Île-de-France.",
+  photo: ["tours-la-defense", "Tours de verre du quartier de La Défense"],
+  bref: "Les Hauts-de-Seine réunissent des villes très urbaines au contact de Paris, Boulogne-Billancourt, Levallois-Perret, Issy-les-Moulineaux, Neuilly-sur-Seine et Courbevoie, et des communes plus résidentielles au sud et à l’ouest, avec beaucoup de maisons en meulière. On y rénove autant d’appartements que de maisons, et beaucoup de bureaux autour de La Défense.",
+  reperes: [["Les villes", "Boulogne, Neuilly, Issy"], ["Le bâti", "Immeubles et meulières"], ["Les bureaux", "Autour de La Défense"], ["Notre façon", "Partir de votre budget"]],
+  outil: { lieu: "Hauts-de-Seine", types: ["haussmann", "brique", "beton", "recent", "maison"], defaut: "brique" },
+  bati: ["Le bâti des Hauts-de-Seine", "Des immeubles parisiens aux pavillons en meulière.", [
+    ["Immeubles de Neuilly et Levallois", "Copropriétés exigeantes", "Volumes, parquets, balcons", NE],
+    ["Années 1930 de Boulogne", "Fenêtres et isolation", "Architecture moderne remarquable", BB],
+    ["Résidences des années 1960 et 1970", "Amiante, colonnes communes", "Ascenseurs, parkings, balcons", CB],
+    ["Meulières du sud du 92", "Humidité, toitures, isolation", "Maisons solides et pleines de charme", MAISON],
+    ["Bureaux de La Défense et d’Issy", "Plateaux techniques", "Rénovations par étage", L + "renovation-bureaux-paris/"],
+  ]],
+  projets: ["Nos villes dans le 92", "Les cinq villes où nous rénovons le plus, et tout le reste du département.", [
+    ["Boulogne-Billancourt", "Années 1930 et immeubles neufs", "Appartements familiaux, lofts, rénovations complètes.", BB, "Rénover à Boulogne"],
+    ["Neuilly-sur-Seine", "Grand standing", "Appartements et maisons haut de gamme.", NE, "Rénover à Neuilly"],
+    ["Levallois-Perret", "Dense et familial", "Appartements à optimiser, bureaux.", LE, "Rénover à Levallois"],
+    ["Issy-les-Moulineaux", "Bords de Seine", "Appartements neufs et anciens, maisons.", IS, "Rénover à Issy"],
+    ["Courbevoie", "La Défense et Bécon", "Résidences, maisons et bureaux.", CB, "Rénover à Courbevoie"],
+  ]],
+  logistique: "Stationnement plus simple qu’à Paris dans la plupart des villes, mais centres-villes denses à Boulogne ou Levallois : nous demandons le permis de stationnement en mairie avant le chantier.",
+  astuces: [["Isoler la meulière par l’intérieur", "La façade garde son charme.", "/metiers/platrerie-placo/doublage-isolation-interieure/"], ["Aménager les combles", "De la surface sans extension.", COMB], ["Profiter des aides à l’énergie", "Pour les maisons surtout.", E]],
+  questions: [
+    ["Intervenez-vous dans tout le 92 ?", "Oui : Boulogne, Neuilly, Levallois, Issy, Courbevoie, mais aussi Rueil-Malmaison, Nanterre, Sceaux, Antony, Clamart, Colombes et toutes les autres communes."],
+    ["Rénovez-vous les maisons en meulière ?", "Oui, souvent. On traite l’humidité, on isole par l’intérieur pour garder la façade, et on revoit toiture et chauffage.", MAISON, "Rénover une maison"],
+    ["Faites-vous des extensions dans les Hauts-de-Seine ?", "Oui : surélévation, extension bois ou véranda, selon le plan local d’urbanisme de la commune.", EXT, "Les extensions"],
+  ],
+  voisins: [ZI, BB, NE, LE, IS, CB, Z + "paris-16/", Z + "paris-17/", MAISON, EXT, D78, D94],
+  region: ["Des Hauts-de-Seine à toute l’Île-de-France", "Le 92 est notre voisin direct de l’ouest parisien. Nous y rénovons chaque semaine, comme à Paris, dans le Val-de-Marne, les Yvelines et le reste de l’Île-de-France."],
+});
+
+export const d93 = zone({
+  chemin: D93, dans: "en Seine-Saint-Denis", ordre: 2,
+  meta: ["Entreprise rénovation 93, Seine-Saint-Denis | Mosa Renov", "Entreprise de rénovation dans le 93 : Montreuil, Saint-Denis, Pantin, Bagnolet, Le Raincy. Appartements, pavillons, lofts. Devis gratuit, adapté à votre budget."],
+  court: "Seine-Saint-Denis (93)", h1: "Entreprise de rénovation en Seine-Saint-Denis (93)",
+  intro: "Une entreprise de rénovation dans le 93 rénove des pavillons, des appartements et beaucoup d’anciens bâtiments industriels. Montreuil, Pantin, Saint-Denis, Bagnolet : Mosa Renov y intervient chaque semaine, comme à Paris et partout en Île-de-France.",
+  photo: ["stade-de-france-tribunes", "Les tribunes du Stade de France pendant un match"],
+  bref: "La Seine-Saint-Denis mêle pavillons de l’entre-deux-guerres, grands ensembles des années 1960, immeubles anciens dans les centres de Montreuil ou de Saint-Denis, et anciens ateliers et entrepôts reconvertis en lofts, à Pantin ou à Montreuil. Beaucoup de Parisiens y achètent pour gagner de la surface.",
+  reperes: [["Les villes", "Montreuil, Pantin, Saint-Denis"], ["Le bâti", "Pavillons et ateliers"], ["Les lofts", "Anciens entrepôts"], ["Notre façon", "Partir de votre budget"]],
+  outil: { lieu: "Seine-Saint-Denis", types: ["ancien", "brique", "beton", "maison"], defaut: "maison" },
+  bati: ["Le bâti de la Seine-Saint-Denis", "Beaucoup de surface, beaucoup de potentiel.", [
+    ["Pavillons de l’entre-deux-guerres", "Isolation, humidité, électricité", "Jardins, surfaces, extensions possibles", MAISON],
+    ["Anciens ateliers et entrepôts", "Changement de destination à vérifier", "Volumes rares, verrières", LOFT],
+    ["Grands ensembles des années 1960", "Amiante, colonnes communes", "Surfaces généreuses, vues"],
+    ["Immeubles anciens des centres", "Planchers bois, réseaux anciens", "Charme et prix plus doux", ANC],
+    ["Immeubles neufs", "Garanties en cours", "Personnalisation"],
+  ]],
+  projets: ["Ce que nous rénovons dans le 93", "Des projets qui transforment.", [
+    ["Pavillon rénové de fond en comble", "Avec isolation", "Électricité, plomberie, isolation, cuisine et salle de bain.", MAISON, "Rénover une maison"],
+    ["Entrepôt en loft", "Montreuil, Pantin, Bagnolet", "Plateau, verrières, mezzanine.", LOFT, "Rénover un loft"],
+    ["Extension ou surélévation", "Gagner une chambre", "Selon le plan local d’urbanisme.", EXT, "Les extensions"],
+    ["Rénovation énergétique", "Avec les aides", "Isolation, fenêtres, pompe à chaleur.", E, "La rénovation énergétique"],
+  ]],
+  logistique: "Pavillons avec cour ou jardin, souvent faciles d’accès : la benne peut entrer sur le terrain, sinon nous demandons le permis de stationnement en mairie.",
+  astuces: [["Isoler avant de décorer", "Les aides le permettent.", E], ["Gagner de la surface sans extension", "Combles ou sous-sol.", COMB], ["Garder la structure de l’atelier", "Moins de cloisons, plus de volume.", LOFT]],
+  questions: [
+    ["Intervenez-vous dans toute la Seine-Saint-Denis ?", "Oui : Montreuil, Pantin, Bagnolet, Les Lilas, Saint-Denis, Saint-Ouen, Aubervilliers, Le Raincy, Noisy-le-Grand et toutes les autres communes."],
+    ["Peut-on transformer un entrepôt en logement ?", "Souvent, après vérification du plan local d’urbanisme et de la destination du bâtiment. Nous préparons le dossier avec vous.", LOFT, "Rénover un loft"],
+    ["Existe-t-il des aides pour rénover un pavillon ?", "Pour l’énergie, oui : MaPrimeRénov’, certificats d’économies d’énergie, éco-prêt à taux zéro, sous conditions.", E, "La rénovation énergétique"],
+  ],
+  voisins: [ZI, Z + "paris-19/", Z + "paris-20/", Z + "paris-10/", MAISON, LOFT, EXT, E, D94, D95, D77],
+  region: ["De la Seine-Saint-Denis à toute l’Île-de-France", "Le 93 touche Paris par le nord et l’est. Nous y rénovons comme dans le Val-d’Oise, la Seine-et-Marne et tout le reste de l’Île-de-France."],
+});
+
+export const d94 = zone({
+  chemin: D94, dans: "dans le Val-de-Marne", ordre: 3,
+  meta: ["Entreprise rénovation 94, Val-de-Marne | Mosa Renov", "Entreprise de rénovation dans le 94 : Vincennes, Saint-Mandé, Saint-Maur, Nogent. Appartements, meulières, bords de Marne. Devis gratuit, à votre budget."],
+  court: "Val-de-Marne (94)", h1: "Entreprise de rénovation dans le Val-de-Marne (94)",
+  intro: "Une entreprise de rénovation dans le 94 rénove des appartements bourgeois à Vincennes et des maisons au bord de la Marne. Mosa Renov intervient à Vincennes, Saint-Mandé, Saint-Maur et dans tout le Val-de-Marne, comme à Paris et partout en Île-de-France.",
+  photo: ["maisons-bord-de-riviere", "Maisons au bord d’une rivière par une journée claire"],
+  bref: "Le Val-de-Marne réunit des villes très demandées aux portes du bois de Vincennes, Vincennes, Saint-Mandé, Nogent-sur-Marne, des communes de maisons et de meulières le long de la Marne, comme Saint-Maur-des-Fossés ou Le Perreux, et des villes plus récentes comme Créteil. Maisons et appartements y sont rénovés en nombre.",
+  reperes: [["Les villes", "Vincennes, Saint-Maur"], ["Le bâti", "Immeubles et meulières"], ["La Marne", "Bords de rivière"], ["Notre façon", "Partir de votre budget"]],
+  outil: { lieu: "Val-de-Marne", types: ["haussmann", "brique", "beton", "maison"], defaut: "maison" },
+  bati: ["Le bâti du Val-de-Marne", "Des immeubles bourgeois aux maisons des bords de Marne.", [
+    ["Immeubles de Vincennes et Saint-Mandé", "Copropriétés anciennes", "Parquets, moulures, balcons", VI],
+    ["Meulières des bords de Marne", "Humidité, toiture, isolation", "Jardins et charme", SMF],
+    ["Pavillons de l’entre-deux-guerres", "Électricité, isolation", "Extensions possibles", MAISON],
+    ["Résidences de Créteil et alentours", "Amiante, colonnes communes", "Surfaces, balcons, vues"],
+    ["Maisons en zone inondable", "Règles du plan de prévention", "Rénovation adaptée près de l’eau"],
+  ]],
+  projets: ["Nos villes dans le 94", "Trois villes où nous rénovons souvent, et tout le département.", [
+    ["Vincennes", "Appartements anciens", "Rénovations complètes près du château et du bois.", VI, "Rénover à Vincennes"],
+    ["Saint-Mandé", "Immeubles bourgeois", "Appartements familiaux près du lac Daumesnil.", SM, "Rénover à Saint-Mandé"],
+    ["Saint-Maur-des-Fossés", "Maisons et meulières", "Rénovations, extensions, combles.", SMF, "Rénover à Saint-Maur"],
+    ["Tout le Val-de-Marne", "Nogent, Le Perreux, Créteil, Ivry", "Appartements, maisons et locaux.", MAISON, "Rénover une maison"],
+  ]],
+  regles: [["Maison en zone inondable", "Règles du plan de prévention des risques", "Près de la Seine et de la Marne, à vérifier en mairie"]],
+  logistique: "Rues pavillonnaires calmes, centres-villes plus denses à Vincennes : la benne entre souvent sur le terrain, sinon nous demandons le permis de stationnement.",
+  astuces: [["Traiter l’humidité d’abord", "Les meulières près de l’eau en ont souvent.", HUM], ["Aménager les combles", "Surface gagnée sans extension.", COMB], ["Les aides à l’énergie", "Pour l’isolation et le chauffage.", E]],
+  questions: [
+    ["Intervenez-vous dans tout le Val-de-Marne ?", "Oui : Vincennes, Saint-Mandé, Saint-Maur, Nogent, Le Perreux, Fontenay-sous-Bois, Charenton, Créteil, Ivry, Vitry et les autres communes."],
+    ["Ma maison est près de la Marne, y a-t-il des règles ?", "Si elle est en zone inondable, le plan de prévention des risques peut encadrer certains travaux. Nous le vérifions avec la mairie."],
+    ["Rénovez-vous les meulières ?", "Oui. Humidité, toiture, isolation intérieure pour garder la façade, chauffage.", MAISON, "Rénover une maison"],
+  ],
+  voisins: [ZI, VI, SM, SMF, Z + "paris-12/", Z + "paris-20/", MAISON, HUM, COMB, D93, D77],
+  region: ["Du Val-de-Marne à toute l’Île-de-France", "Le 94 prolonge Paris à l’est et au sud. Nous y rénovons comme en Seine-Saint-Denis, en Seine-et-Marne, en Essonne et partout en Île-de-France."],
+});
+
+export const d77 = zone({
+  chemin: D77, dans: "en Seine-et-Marne", ordre: 4,
+  meta: ["Entreprise rénovation 77, Seine-et-Marne | Mosa Renov", "Entreprise de rénovation dans le 77 : Fontainebleau, Meaux, Melun, Chelles, Marne-la-Vallée. Maisons, longères, pavillons. Devis gratuit, adapté à votre budget."],
+  court: "Seine-et-Marne (77)", h1: "Entreprise de rénovation en Seine-et-Marne (77)",
+  intro: "Une entreprise de rénovation dans le 77 rénove surtout des maisons : longères, corps de ferme, pavillons et maisons de ville. De Fontainebleau à Meaux, de Melun à Marne-la-Vallée, Mosa Renov intervient en Seine-et-Marne, comme à Paris et partout en Île-de-France.",
+  photo: ["chateau-fontainebleau", "Façade du château de Fontainebleau"],
+  bref: "La Seine-et-Marne est le plus grand département d’Île-de-France. On y rénove des maisons de ville anciennes à Fontainebleau, Meaux, Melun ou Provins, des longères et corps de ferme dans les villages, et des pavillons dans les villes nouvelles de Marne-la-Vallée et de Sénart. Beaucoup de projets touchent l’isolation et le chauffage.",
+  reperes: [["Les villes", "Fontainebleau, Meaux, Melun"], ["Le bâti", "Maisons avant tout"], ["Les projets", "Énergie et extensions"], ["Notre façon", "Partir de votre budget"]],
+  outil: { lieu: "Seine-et-Marne", types: ["maison", "ancien", "beton", "recent"], defaut: "maison" },
+  bati: ["Le bâti de la Seine-et-Marne", "Des maisons de toutes les époques.", [
+    ["Longères et corps de ferme", "Murs épais, humidité, toitures", "Volumes, granges à aménager", MAISON],
+    ["Maisons de ville anciennes", "Secteurs protégés à Fontainebleau ou Provins", "Pierre, poutres, cheminées", ANC],
+    ["Pavillons des années 1970 et 1980", "Isolation, chauffage électrique ancien", "Jardins, extensions possibles", E],
+    ["Villes nouvelles", "Maisons récentes, garanties", "Aménagements et extensions", EXT],
+    ["Appartements des centres", "Copropriétés anciennes", "Prix plus doux qu’à Paris"],
+  ]],
+  projets: ["Ce que nous rénovons dans le 77", "Surtout des maisons, souvent de grandes surfaces.", [
+    ["Rénovation énergétique", "Le projet le plus fréquent", "Isolation, fenêtres, pompe à chaleur, avec les aides.", E, "La rénovation énergétique"],
+    ["Grange aménagée", "Une maison dans la maison", "Plancher, isolation, ouvertures, réseaux.", MAISON, "Rénover une maison"],
+    ["Extension et véranda", "Gagner de la surface", "Selon le plan local d’urbanisme.", VER, "La véranda"],
+    ["Toiture", "Tuiles et charpente", "Réfection et isolation en même temps.", TOIT, "La toiture"],
+  ]],
+  regles: [["Centres anciens protégés", "Avis de l’architecte des Bâtiments de France", "Fontainebleau, Provins, Moret-sur-Loing et d’autres"]],
+  logistique: "Grandes distances, maisons avec terrain : la benne entre sur la parcelle et nous organisons des livraisons groupées pour limiter les trajets.",
+  astuces: [["Isoler avec les aides", "MaPrimeRénov’ et certificats d’économies.", E], ["Changer le chauffage avec l’isolation", "Pompe à chaleur mieux dimensionnée.", PAC], ["Aménager la grange", "Moins cher qu’une extension.", MAISON]],
+  questions: [
+    ["Intervenez-vous partout en Seine-et-Marne ?", "Oui, de Chelles à Fontainebleau, de Meaux à Melun, de Marne-la-Vallée à Provins. Pour les communes les plus éloignées, nous regroupons les interventions."],
+    ["Pouvez-vous transformer une grange en pièce de vie ?", "Oui, si le plan local d’urbanisme le permet : plancher, isolation, ouvertures et réseaux.", MAISON, "Rénover une maison"],
+    ["Quelles aides pour isoler une maison en Seine-et-Marne ?", "Les mêmes que partout : MaPrimeRénov’, certificats d’économies d’énergie, éco-prêt à taux zéro, sous conditions et avec une entreprise RGE pour les travaux concernés.", "/aides-financement/", "Les aides pour votre projet"],
+  ],
+  voisins: [ZI, MAISON, E, PAC, TOIT, VER, EXT, FAC, D93, D94, D91],
+  region: ["De la Seine-et-Marne à toute l’Île-de-France", "Le plus grand département de la région, et l’un des plus riches en maisons anciennes. Nous y rénovons comme en Essonne, dans le Val-de-Marne et partout en Île-de-France."],
+});
+
+export const d78 = zone({
+  chemin: D78, dans: "dans les Yvelines", ordre: 5,
+  meta: ["Entreprise rénovation 78, Yvelines | Mosa Renov", "Entreprise de rénovation dans le 78 : Versailles, Saint-Germain-en-Laye, Le Vésinet. Appartements, maisons, secteurs protégés. Devis gratuit, à votre budget."],
+  court: "Yvelines (78)", h1: "Entreprise de rénovation dans les Yvelines (78)",
+  intro: "Une entreprise de rénovation dans le 78 travaille souvent sous le regard des Bâtiments de France. Versailles, Saint-Germain-en-Laye, Le Vésinet : des appartements anciens, des villas et des maisons de caractère. Mosa Renov y intervient, comme à Paris et partout en Île-de-France.",
+  photo: ["jardins-versailles-orangerie", "Les jardins de l’Orangerie de Versailles et la pièce d’eau"],
+  bref: "Les Yvelines réunissent des villes historiques, Versailles et Saint-Germain-en-Laye, aux centres très protégés, des communes de villas comme Le Vésinet ou Maisons-Laffitte, des villages de la vallée de Chevreuse et des villes nouvelles comme Saint-Quentin-en-Yvelines. On y rénove beaucoup de maisons de caractère.",
+  reperes: [["Les villes", "Versailles, Saint-Germain"], ["Le bâti", "Maisons de caractère"], ["Le cadre", "Secteurs protégés"], ["Notre façon", "Partir de votre budget"]],
+  outil: { lieu: "Yvelines", types: ["ancien", "haussmann", "beton", "maison"], defaut: "maison" },
+  bati: ["Le bâti des Yvelines", "Du château à la villa.", [
+    ["Immeubles anciens de Versailles", "Centre protégé, façades surveillées", "Parquets, boiseries, hauteurs", VE],
+    ["Hôtels et maisons de Saint-Germain", "Abords du château", "Pierre, jardins", SG],
+    ["Villas du Vésinet et de Maisons-Laffitte", "Règles paysagères strictes", "Grandes maisons, parcs", MAISON],
+    ["Villages de la vallée de Chevreuse", "Parc naturel régional, matériaux encadrés", "Pierre et tuiles anciennes"],
+    ["Villes nouvelles", "Maisons et résidences récentes", "Extensions, aménagements", EXT],
+  ]],
+  projets: ["Nos villes dans le 78", "Deux villes où nous rénovons souvent, et tout le département.", [
+    ["Versailles", "Appartements et maisons anciennes", "Rénovations respectueuses du centre protégé.", VE, "Rénover à Versailles"],
+    ["Saint-Germain-en-Laye", "Centre ancien et villas", "Appartements de caractère et maisons familiales.", SG, "Rénover à Saint-Germain"],
+    ["Maisons de caractère", "Partout dans le 78", "Rénovation complète, combles, toitures.", MAISON, "Rénover une maison"],
+    ["Façades et toitures", "Avec les règles locales", "Ravalement, couverture, menuiseries.", FAC, "Le ravalement"],
+  ]],
+  regles: [["Centres de Versailles et de Saint-Germain", "Avis de l’architecte des Bâtiments de France", "Façades, menuiseries et toitures très encadrées"]],
+  logistique: "Rues anciennes et étroites dans les centres, grandes propriétés ailleurs : nous adaptons le véhicule, demandons le permis de stationnement et protégeons les jardins.",
+  astuces: [["Restaurer les menuiseries anciennes", "Souvent demandé par l’ABF.", BOIS + "fenetres/"], ["Isoler par l’intérieur", "Les façades protégées restent intactes.", "/metiers/platrerie-placo/doublage-isolation-interieure/"], ["Aménager les combles", "Surface gagnée sans toucher au jardin.", COMB]],
+  questions: [
+    ["Intervenez-vous dans tout le 78 ?", "Oui : Versailles, Saint-Germain-en-Laye, Le Chesnay-Rocquencourt, Le Vésinet, Maisons-Laffitte, Poissy, Rambouillet, Saint-Quentin-en-Yvelines et les autres communes."],
+    ["Faut-il l’accord des Bâtiments de France à Versailles ?", "Pour tout ce qui se voit dans le centre protégé et aux abords des monuments : fenêtres, façades, toitures. L’intérieur se rénove librement, sauf éléments protégés.", VE, "Rénover à Versailles"],
+    ["Rénovez-vous des maisons dans la vallée de Chevreuse ?", "Oui, en respectant les règles du parc naturel régional et du plan local d’urbanisme sur les matériaux et les couleurs.", MAISON, "Rénover une maison"],
+  ],
+  voisins: [ZI, VE, SG, MAISON, FAC, TOIT, COMB, Z + "paris-16/", D92, D95, D91],
+  region: ["Des Yvelines à toute l’Île-de-France", "L’ouest de l’Île-de-France, nous y rénovons appartements et maisons comme dans les Hauts-de-Seine, le Val-d’Oise et partout dans la région."],
+});
+
+export const d91 = zone({
+  chemin: D91, dans: "en Essonne", ordre: 6,
+  meta: ["Entreprise rénovation 91, Essonne | Mosa Renov", "Entreprise de rénovation dans le 91 : Évry, Massy, Palaiseau, Corbeil, Étampes. Pavillons, maisons de bourg, appartements. Devis gratuit, adapté à votre budget."],
+  court: "Essonne (91)", h1: "Entreprise de rénovation en Essonne (91)",
+  intro: "Une entreprise de rénovation dans le 91 rénove surtout des pavillons et des maisons de bourg. Évry, Massy, Palaiseau, Corbeil-Essonnes, Étampes : Mosa Renov intervient dans toute l’Essonne, comme à Paris et partout en Île-de-France.",
+  photo: ["village-toits-tuiles", "Village aux toits de tuiles entre les arbres"],
+  bref: "L’Essonne mêle villes nouvelles comme Évry-Courcouronnes, communes de pavillons des années 1960 à 1980, maisons de bourg anciennes dans les vallées de l’Orge, de l’Yerres et de l’Essonne, et villages du sud du département. La rénovation énergétique et les extensions y sont les projets les plus fréquents.",
+  reperes: [["Les villes", "Évry, Massy, Palaiseau"], ["Le bâti", "Pavillons et bourgs"], ["Les projets", "Énergie, extensions"], ["Notre façon", "Partir de votre budget"]],
+  outil: { lieu: "Essonne", types: ["maison", "beton", "recent", "ancien"], defaut: "maison" },
+  bati: ["Le bâti de l’Essonne", "Beaucoup de maisons, de toutes les époques.", [
+    ["Pavillons des années 1960 à 1980", "Isolation, chauffage électrique ancien", "Jardins, extensions possibles", E],
+    ["Maisons de bourg anciennes", "Humidité, murs épais", "Pierre, poutres, caractère", MAISON],
+    ["Villes nouvelles", "Résidences et maisons récentes", "Aménagements, combles", COMB],
+    ["Résidences des années 1970", "Amiante, colonnes communes", "Surfaces, balcons"],
+    ["Maisons en meulière", "Toiture, isolation", "Façades à préserver"],
+  ]],
+  projets: ["Ce que nous rénovons dans le 91", "Surtout des maisons familiales.", [
+    ["Isolation et chauffage", "Avec les aides", "Combles, murs, fenêtres, pompe à chaleur.", E, "La rénovation énergétique"],
+    ["Extension", "Une chambre de plus", "Bois ou maçonnée, selon le plan local d’urbanisme.", EXT, "Les extensions"],
+    ["Combles aménagés", "Sans toucher au jardin", "Isolation, plancher, fenêtres de toit.", COMB, "Les combles"],
+    ["Rénovation complète", "Maison de bourg", "Réseaux, cuisine, salle de bain, humidité.", MAISON, "Rénover une maison"],
+  ]],
+  logistique: "Maisons avec terrain et rues pavillonnaires : la benne entre sur la parcelle, les livraisons se font au pied du chantier.",
+  astuces: [["Isoler avant de changer le chauffage", "La nouvelle installation sera plus petite.", PAC], ["Les combles avant l’extension", "Souvent moins cher.", COMB], ["Les aides à l’énergie", "À demander avant de signer.", E]],
+  questions: [
+    ["Intervenez-vous dans toute l’Essonne ?", "Oui : Évry-Courcouronnes, Massy, Palaiseau, Corbeil-Essonnes, Savigny-sur-Orge, Sainte-Geneviève-des-Bois, Étampes et toutes les autres communes."],
+    ["Peut-on agrandir un pavillon des années 1970 ?", "Souvent, par une extension, une surélévation ou les combles, selon le plan local d’urbanisme.", EXT, "Les extensions"],
+    ["Quelle pompe à chaleur pour un pavillon ?", "Elle se dimensionne après l’isolation. Isoler d’abord permet une pompe plus petite et moins chère.", PAC, "La pompe à chaleur"],
+  ],
+  voisins: [ZI, MAISON, E, PAC, EXT, COMB, SUR, TOIT, D94, D77, D78],
+  region: ["De l’Essonne à toute l’Île-de-France", "Au sud de Paris, nous rénovons en Essonne comme dans le Val-de-Marne, les Yvelines, la Seine-et-Marne et partout en Île-de-France."],
+});
+
+export const d95 = zone({
+  chemin: D95, dans: "dans le Val-d’Oise", ordre: 7,
+  meta: ["Entreprise rénovation 95, Val-d’Oise | Mosa Renov", "Entreprise de rénovation dans le 95 : Cergy, Enghien-les-Bains, Montmorency, Argenteuil, Vexin. Maisons, pavillons, appartements. Devis gratuit, à votre budget."],
+  court: "Val-d’Oise (95)", h1: "Entreprise de rénovation dans le Val-d’Oise (95)",
+  intro: "Une entreprise de rénovation dans le 95 passe des villas d’Enghien-les-Bains aux maisons de pierre du Vexin. Cergy, Montmorency, Argenteuil, Auvers-sur-Oise : Mosa Renov rénove dans tout le Val-d’Oise, comme à Paris et partout en Île-de-France.",
+  photo: ["maison-auvers-sur-oise", "Façade ocre aux volets verts à Auvers-sur-Oise"],
+  bref: "Le Val-d’Oise réunit la ville nouvelle de Cergy-Pontoise, des communes de villas et de meulières comme Enghien-les-Bains ou Montmorency, des villes de pavillons et de résidences comme Argenteuil ou Sarcelles, et les villages de pierre du parc naturel régional du Vexin français. Maisons et appartements y sont rénovés en nombre.",
+  reperes: [["Les villes", "Cergy, Enghien, Argenteuil"], ["Le bâti", "Villas, pavillons, pierre"], ["Le Vexin", "Parc naturel régional"], ["Notre façon", "Partir de votre budget"]],
+  outil: { lieu: "Val-d’Oise", types: ["maison", "beton", "recent", "ancien"], defaut: "maison" },
+  bati: ["Le bâti du Val-d’Oise", "Villas, pavillons et maisons de pierre.", [
+    ["Villas d’Enghien et de Montmorency", "Toitures, menuiseries anciennes", "Décors, jardins, caractère", MAISON],
+    ["Pavillons des années 1960 à 1980", "Isolation, chauffage", "Jardins, extensions possibles", E],
+    ["Maisons de pierre du Vexin", "Parc naturel régional, matériaux encadrés", "Murs épais, poutres"],
+    ["Résidences de Cergy et Sarcelles", "Amiante, colonnes communes", "Surfaces, balcons"],
+    ["Maisons d’Auvers-sur-Oise", "Abords de monuments", "Façades et jardins de peintres"],
+  ]],
+  projets: ["Ce que nous rénovons dans le 95", "Beaucoup de maisons, quelques appartements.", [
+    ["Rénovation de villa", "Avec ses décors", "Réseaux refaits, décors et menuiseries gardés.", MAISON, "Rénover une maison"],
+    ["Isolation et chauffage", "Pavillons", "Avec les aides à la rénovation énergétique.", E, "La rénovation énergétique"],
+    ["Véranda ou extension", "Gagner une pièce", "Selon le plan local d’urbanisme.", VER, "La véranda"],
+    ["Ravalement", "Façades et enduits", "Pierre, meulière ou enduit.", FAC, "Le ravalement"],
+  ]],
+  regles: [["Villages du Vexin français", "Règles du parc naturel régional", "Matériaux, couleurs et ouvertures encadrés"]],
+  logistique: "Maisons avec terrain dans la plupart des communes, rues anciennes et étroites dans les villages : nous adaptons le véhicule et demandons le permis de stationnement si besoin.",
+  astuces: [["Garder les décors des villas", "Ils font la valeur du bien."], ["Isoler les combles en premier", "Le geste le plus rentable.", COMB], ["Les aides à l’énergie", "À monter avant les travaux.", E]],
+  questions: [
+    ["Intervenez-vous dans tout le Val-d’Oise ?", "Oui : Cergy, Pontoise, Enghien-les-Bains, Montmorency, Argenteuil, Ermont, Taverny, L’Isle-Adam, Auvers-sur-Oise et les villages du Vexin."],
+    ["Peut-on rénover une maison dans le Vexin ?", "Oui, en respectant les règles du parc naturel régional et du plan local d’urbanisme sur les matériaux, les couleurs et les ouvertures.", MAISON, "Rénover une maison"],
+    ["Faites-vous des vérandas dans le 95 ?", "Oui, après déclaration préalable ou permis selon la surface et le plan local d’urbanisme.", VER, "La véranda"],
+  ],
+  voisins: [ZI, MAISON, E, VER, FAC, TOIT, EXT, Z + "paris-17/", D93, D78, D92],
+  region: ["Du Val-d’Oise à toute l’Île-de-France", "Au nord de Paris, nous rénovons dans le Val-d’Oise comme en Seine-Saint-Denis, dans les Yvelines et partout en Île-de-France."],
+});

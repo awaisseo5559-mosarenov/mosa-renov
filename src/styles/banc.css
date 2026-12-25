@@ -1,0 +1,23 @@
+/* Outils des métiers. Les formes glissent quand un réglage change. */
+.planbain-choix .reglage { margin-top: 0; }
+.banc svg text { font: 600 16px var(--texte); fill: var(--encre); } .banc .c { text-anchor: middle; } .banc .f { text-anchor: end; }
+.banc svg .g { fill: var(--gris); font-weight: 500; } .banc svg .t { font: 400 38px var(--titre); fill: var(--trait); } .banc svg .b { fill: #fff; }
+.banc .mur { fill: #f6f3ec; } .banc .ligne { fill: none; stroke: var(--trait); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .banc .fine { fill: none; stroke: var(--gris); stroke-width: 1.2; } .banc .cote { fill: none; stroke: var(--gris); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.banc .va { transition: x 0.45s var(--lent), y 0.45s var(--lent), width 0.45s var(--lent), height 0.45s var(--lent), transform 0.45s var(--lent), fill 0.35s, opacity 0.35s, d 0.45s var(--lent), cx 0.45s var(--lent), cy 0.45s var(--lent), r 0.45s var(--lent); }
+.banc .pb-verdict { min-height: 13rem; } .banc .pb-verdict strong { font-size: clamp(1.7rem, 2.5vw, 2.4rem); line-height: 1.08; } .banc .pb-verdict p { max-width: 30rem; }
+@media (max-width: 599px) { .banc svg text { font-size: 21px; } .banc svg .t { font-size: 44px; } .banc .pb-verdict { min-height: 15rem; } .banc .planbain-vue { margin-inline: -0.75rem; } }
+[data-anim="non"] .banc .va { transition: none; }
+
+/* Ouvertures : le voile cache la photo, puis chaque métier l'enlève à sa façon. Sans JavaScript, rien ne s'affiche. */
+.voile { display: none; }
+[data-anim] .voile { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+[data-anim="non"] .voile { animation: estomper 0.6s 0.2s both; } [data-anim="non"] .voile * { animation: none !important; }
+@keyframes tracer { from { stroke-dashoffset: 100; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } }
+@keyframes partir { to { transform: var(--vers); visibility: hidden; } }
+@keyframes effacer { to { opacity: 0; visibility: hidden; } }
+
+/* Quatre étapes : une ligne de quatre plutôt que trois et une. */
+@media (min-width: 900px) { .deroule ol:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } .deroule ol:has(> li:nth-child(4):last-child) li { grid-column: span 1; } }
+@keyframes courant { to { stroke-dashoffset: -48; } } @keyframes roue { to { transform: rotate(1turn); } } @keyframes goutte-tombe { from { transform: none; opacity: 1; } to { transform: translateY(26px); opacity: 0; } } @keyframes monte-chaud { 50% { transform: translateY(-9px); opacity: 0.35; } }
+[data-anim="non"] .banc svg * { animation: none !important; }
+@keyframes tombe-couche { from { transform: translateY(-46px); opacity: 0; } to { transform: none; opacity: 1; } }

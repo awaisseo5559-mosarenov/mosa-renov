@@ -1,0 +1,20 @@
+/* Plomberie : l'eau remplit la photo, puis le niveau descend par la bonde. */
+.v-niveau svg { position: absolute; left: 0; top: -3.5rem; width: 200%; height: 3.6rem; fill: #5f9cc7; animation: houle 1.4s linear infinite; } .v-niveau { overflow: visible !important; }
+.v-niveau b { position: absolute; inset: 0; background: linear-gradient(#5f9cc7, #1c4f7e); } .v-niveau div { position: absolute; inset: 0; animation: baisser 1.9s cubic-bezier(0.5, 0, 0.45, 1) 0.3s both; }
+@keyframes houle { to { transform: translateX(-50%); } } @keyframes baisser { to { transform: translateY(112%); visibility: hidden; } }
+/* Fuite : une goutte tombe, l'onde s'élargit et découvre la photo. */
+.v-ondes mask circle { animation: elargir 1.9s cubic-bezier(0.35, 0, 0.3, 1) 0.55s both; } .v-ondes .ronds circle { fill: none; stroke: #fff; stroke-width: 0.5; animation: elargir 2s cubic-bezier(0.3, 0, 0.3, 1) calc(0.35s + var(--i) * 0.2s) both, effacer 0.5s 1.7s forwards; } .v-ondes .goutte { fill: #fff; animation: tomber-goutte 0.5s cubic-bezier(0.6, 0, 0.9, 0.6) 0.05s both; }
+@keyframes elargir { from { r: 0; } to { r: 95px; } } @keyframes tomber-goutte { from { transform: translateY(-60px); } 95% { opacity: 1; } to { transform: none; opacity: 0; } }
+/* Chauffe-eau : le froid bleu est chassé vers le haut par l'eau chaude. */
+.v-chaude b { position: absolute; inset: 0 0 -60%; background: linear-gradient(#9cc2dc 0 45%, #f0c9a6 62%, #e58a52 78%, rgb(229 138 82 / 0)); animation: monte-eau 2s cubic-bezier(0.45, 0, 0.3, 1) 0.2s both; } @keyframes monte-eau { from { transform: none; } to { transform: translateY(-104%); visibility: hidden; } }
+/* Chauffage : les éléments d'un radiateur se réchauffent, puis se retirent un à un. */
+[data-anim] .voile.v-elements { display: flex; gap: 3px; background: none; } .v-elements i { flex: 1; border-radius: 1.4rem; margin-block: -1.4rem; background: linear-gradient(90deg, #d8dde0, #fbfcfc 35%, #e7ebec 65%, #c2cacd); position: relative; overflow: hidden; animation: retirer 0.75s cubic-bezier(0.7, 0, 0.3, 1) calc(1s + var(--i) * 0.07s) both; box-shadow: 0 0 0 4px #c9d0d3; }
+.v-elements i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #c2562c, #ee9a63 40%, #c2562c); animation: chauffer 0.9s ease-out calc(0.1s + var(--i) * 0.07s) both; } .v-elements i:nth-child(even) { --vers: translateY(-108%); } .v-elements i:nth-child(odd) { --vers: translateY(108%); }
+@keyframes chauffer { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } } @keyframes retirer { to { transform: var(--vers); visibility: hidden; } }
+/* Plancher chauffant : le tuyau se déroule en serpentin, rougit, et la chaleur ouvre la photo. */
+.v-serpentin > rect { fill: #e9e2d0; } .v-serpentin .tube { fill: none; stroke: #d9693c; stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 100 100; animation: tracer 1.35s cubic-bezier(0.4, 0, 0.4, 1) 0.15s both, effacer 0.5s 1.8s forwards; } .v-serpentin mask path { fill: none; stroke: #000; stroke-linejoin: round; animation: rayonner 0.95s cubic-bezier(0.5, 0, 0.3, 1) 1.35s both; }
+@keyframes rayonner { from { stroke-width: 0; } to { stroke-width: 24px; } }
+/* Climatisation : des lames d'air glissent et emportent la buée. */
+.v-air path { fill: #cfe3ee; animation: partir 1.15s cubic-bezier(0.6, 0, 0.2, 1) calc(0.35s + var(--i) * 0.13s) both; --vers: translateX(118px); } .v-air path:nth-child(even) { fill: #bdd7e6; }
+/* Pompe à chaleur : les pales tournent et s'écartent comme un diaphragme. */
+.v-pales g { transform-origin: 50px 50px; animation: tourner-pales 1.9s cubic-bezier(0.45, 0, 0.25, 1) 0.25s both; } .v-pales path { stroke: #f4f6f7; stroke-width: 0.5; animation: ecarter 1.9s cubic-bezier(0.55, 0, 0.3, 1) 0.25s both; } @keyframes tourner-pales { to { transform: rotate(150deg); } } @keyframes ecarter { 25% { transform: none; } to { transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)); visibility: hidden; } }

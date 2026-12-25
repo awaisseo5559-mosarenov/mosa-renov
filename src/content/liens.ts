@@ -1,0 +1,25 @@
+/** Les dossiers d'adresses, pour écrire les liens sans se tromper. */
+export const R = "/renovation-interieure/";
+export const A = R + "renovation-appartement-paris/";
+export const B = R + "renovation-salle-de-bain/";
+export const C = R + "renovation-cuisine/";
+export const L = R + "locaux-professionnels/";
+export const I = R + "immeuble-copropriete/";
+export const M = "/metiers/";
+export const PEINTURE = M + "peinture/";
+export const ELEC = M + "electricite/";
+export const EAU = M + "plomberie-chauffage/";
+export const SOLS = M + "sols/";
+export const PLACO = M + "platrerie-placo/";
+export const MACON = M + "maconnerie/";
+export const BOIS = M + "menuiserie/";
+export const X = "/renovation-exterieure/";
+export const P = "/prix/";
+export const Z = "/zones-intervention/paris/";
+export const D92 = "/zones-intervention/hauts-de-seine-92/";
+export const D93 = "/zones-intervention/seine-saint-denis-93/";
+export const D94 = "/zones-intervention/val-de-marne-94/";
+export const D77 = "/zones-intervention/seine-et-marne-77/";
+export const D78 = "/zones-intervention/yvelines-78/";
+export const D91 = "/zones-intervention/essonne-91/";
+export const D95 = "/zones-intervention/val-d-oise-95/";

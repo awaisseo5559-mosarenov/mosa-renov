@@ -1,0 +1,67 @@
+.planbain-choix .reglage { margin-top: 0; } .pb-verdict .verdict-plus { font-weight: 600; font-size: 1rem; } .pb-verdict strong.non { color: #a3371f; } .pb-verdict strong.oui { color: var(--plaque); }
+
+/* Hub : huit lames verticales, celle que l'on regarde s'élargit. */
+.ouverture-photo.lames { display: flex; gap: 0.35rem; background: var(--papier); }
+.lames a { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; color: #fff; text-decoration: none; transition: flex-grow 0.7s var(--lent); }
+.lames a img { transition: scale 1.1s var(--lent); }
+.lames a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(15 27 45 / 0.82)); }
+.lames span { position: absolute; left: 50%; bottom: 1.4rem; z-index: 1; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; font: 400 clamp(1.25rem, 1.75vw, 1.75rem)/1 var(--titre); white-space: nowrap; }
+.lames a:hover, .lames a:focus-visible { flex-grow: 2.6; } .lames a:hover img { scale: 1.06; } .lames a:focus-visible { outline: 3px solid #f0c48d; outline-offset: -5px; }
+[data-anim="oui"] .lames a { animation: lame 1.1s cubic-bezier(0.2, 0.75, 0.2, 1) calc(0.25s + var(--o) * 0.09s) both; }
+@keyframes lame { from { transform: translateY(var(--y)); } }
+[data-anim="non"] .lames a { animation: paraitre 0.5s calc(0.1s + var(--o) * 0.05s) both; }
+@media (max-width: 899px) { .ouverture-photo.lames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; height: clamp(17rem, 42svh, 24rem); } .lames span { writing-mode: initial; rotate: none; translate: none; left: 0.5rem; right: 0.2rem; bottom: 0.55rem; font: 600 0.82rem/1.1 var(--texte); } }
+
+/* La file des équipes. */
+.chef-file { list-style: none; margin: 0; padding: 0; position: relative; height: calc(8 * 3.9rem); --h: 3.9rem; }
+.chef-file li { position: absolute; inset: 0 0 auto; height: calc(var(--h) - 0.4rem); display: grid; grid-template-columns: 3.1rem 1fr auto auto; align-items: center; background: #fff; border-left: 5px solid var(--trait); transform: translateY(calc(var(--p) * var(--h))); transition: transform 0.5s var(--lent), background 0.3s, border-color 0.3s; }
+.chef-file li.mal { background: #f9e9df; border-color: #c2603f; }
+.chef-file b { font: 400 1.6rem/1 var(--titre); color: var(--trait); text-align: center; } .chef-file .mal b { color: #a3371f; } .chef-file span { font-weight: 600; font-size: 1.0625rem; }
+.chef-file button { width: 2.9rem; height: 100%; border: 0; background: none; color: var(--trait); cursor: pointer; display: grid; place-items: center; } .chef-file button:hover { background: var(--papier); } .chef-file button:disabled { opacity: 0.2; cursor: default; background: none; } .chef-file button:focus-visible { outline: 2px solid var(--trait); outline-offset: -3px; }
+.chef-file svg { width: 1.25rem; } .chef-file path { fill: none; stroke: currentColor; stroke-width: 2.4; }
+.chef .pb-verdict { border-top: 0; padding-top: 0; min-height: 13rem; margin: 0; } .chef .pb-verdict p b { display: block; }
+.chef-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; min-height: 1.8rem; } .chef-lien { border: 0; background: none; padding: 0.2rem 0; font: 600 1rem/1.4 var(--texte); color: var(--trait); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.outil--craie .chef-file li { background: var(--papier); } .outil--craie .chef-file li.mal { background: #f9e9df; } .outil--craie .chef-file button:hover:not(:disabled) { background: #dde4e8; }
+
+/* Peintre : six bandes de couleur, un rouleau au bout de chacune. */
+.rouleaux { display: none; }
+[data-anim] .rouleaux { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); overflow: hidden; pointer-events: none; }
+.rouleaux i { position: relative; margin-inline: -1px; background: var(--c); animation: rouler 0.95s cubic-bezier(0.6, 0, 0.3, 1) calc(0.45s + var(--i) * 0.2s) both; }
+.rouleaux i::after { content: ""; position: absolute; left: 0; right: 0; height: 1.6rem; top: -0.8rem; background: linear-gradient(#fff, #e3e3dc 45%, #a9ada9); box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.35); }
+.rouleaux i:nth-child(even) { --s: -1; } .rouleaux i:nth-child(even)::after { top: auto; bottom: -0.8rem; box-shadow: 0 -0.5rem 1rem rgb(0 0 0 / 0.35); }
+@keyframes rouler { to { transform: translateY(calc(var(--s, 1) * 106%)); visibility: hidden; } }
+[data-anim="non"] .rouleaux i { animation: estomper 0.6s 0.2s both; } [data-anim="non"] .rouleaux i::after { display: none; }
+.ouverture-photo.peintre img { object-position: 50% 24%; }
+.ra-defauts { transition: opacity 0.4s; } .ra-defauts path { fill: none; stroke: #1d2a2a; stroke-width: 2.4; stroke-linejoin: round; } .ra-defauts .ra-clair { stroke: #fff; opacity: 0.55; } .ra-defauts circle.ra-clair { fill: #fff; stroke: none; } .ra-trou { fill: #24312f; } .ra-reflet { transition: opacity 0.5s; } .ra-lames { fill: none; stroke: #8a5a2b; stroke-width: 1.5; }
+.rasante .pb-verdict { min-height: 10.5rem; }
+
+/* Électricien : les disjoncteurs remontent un par un, la lumière suit. */
+.disjoncteurs { display: none; }
+[data-anim] .disjoncteurs { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); pointer-events: none; }
+.disjoncteurs i { position: relative; background: #0f1b2d; margin-right: -1px; animation: coupure 0.12s linear calc(0.95s + var(--i) * 0.19s) both; }
+.disjoncteurs i::before { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; aspect-ratio: 0.56; translate: 0 -50%; background: linear-gradient(#0f1b2d, #0f1b2d) 50% 50% / 46% 44% no-repeat, #eef1f2; }
+.disjoncteurs i::after { content: ""; position: absolute; left: 39%; right: 39%; top: 50%; aspect-ratio: 1.15; background: #c9924e; animation: levier 0.16s ease-in calc(0.78s + var(--i) * 0.19s) both; }
+@keyframes coupure { 60% { opacity: 0.25; } 80% { opacity: 0.8; } to { opacity: 0; visibility: hidden; } } @keyframes levier { to { translate: 0 -100%; background: #3f9a78; } }
+[data-anim="non"] .disjoncteurs i { animation: estomper 0.6s 0.2s both; } [data-anim="non"] .disjoncteurs i::after { animation: none; }
+.ouverture-photo.electricien img { object-position: 62% 40%; }
+.pr-piece { fill: #fff; stroke: var(--trait); stroke-width: 6; transition: x 0.45s var(--lent), width 0.45s var(--lent); } .pr-meuble { fill: #f3ead9; stroke: #cdb98f; stroke-width: 1.5; }
+.pr-nom { font: 600 17px var(--texte); text-anchor: middle; fill: var(--encre); } .pr-nb { font: 400 34px var(--titre); text-anchor: middle; fill: var(--trait); }
+.pr-prise { animation: paraitre 0.3s calc(var(--i) * 0.03s) both; } .pr-prise circle { fill: var(--trait); } .pr-prise path { stroke: #fff; stroke-width: 4; stroke-linecap: round; } .pr-prise--plus circle { fill: #b8772d; }
+.prises .pb-verdict { min-height: 11.5rem; } @media (max-width: 599px) { .pr-nom { font-size: 21px; } .pr-nb { font-size: 38px; } .pr-prise circle { r: 11.5px; } }
+
+/* Plombier : le cuivre se pose, puis la trappe s'ouvre. */
+.trappe { display: none; }
+[data-anim] .trappe { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: trappe 0.95s cubic-bezier(0.65, 0, 0.2, 1) 1.75s both; }
+.trappe rect { fill: #10243f; } .trappe path { fill: none; stroke: #c47a45; stroke-width: 15; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 100 100; animation: tuyau 1.15s cubic-bezier(0.5, 0, 0.3, 1) calc(0.3s + var(--i) * 0.11s) both; } .trappe path + path.eclat { stroke: #f3c39a; stroke-width: 3.5; }
+@keyframes tuyau { from { stroke-dashoffset: 100; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } } @keyframes trappe { to { transform: translateX(102%); visibility: hidden; } }
+[data-anim="non"] .trappe { animation: estomper 0.6s 0.2s both; } [data-anim="non"] .trappe path { animation: none; }
+.be-sol { fill: #dfd2bd; } .be-mur { fill: #f6f3ec; } .bruits svg g > path { fill: none; stroke-linejoin: round; }
+.be-froid path { stroke: #2f6fd0; stroke-width: 8; } .be-chaud path { stroke: #cf4b2c; stroke-width: 8; } .be-usees path { stroke: #8c6d4c; stroke-width: 13; } .be-colonne path { stroke-width: 26; }
+.be-froid, .be-chaud, .be-usees { opacity: 0.38; transition: opacity 0.4s; } .bruits .vif { opacity: 1; }
+.bruits svg .be-flux { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 10 16; stroke-linecap: round; opacity: 0; } .vif .be-flux { opacity: 0.85 !important; animation: couler-tuyau 1s linear infinite; } @keyframes couler-tuyau { to { stroke-dashoffset: -26; } }
+.bruits .be-appareil > rect, .bruits .be-appareil > circle, .bruits .be-appareil > path { fill: #fff; stroke: var(--trait); stroke-width: 2.5; } .bruits .be-appareil > .be-robinet { fill: none; stroke: var(--encre); stroke-width: 6; } .bruits .be-appareil > .be-pluie { stroke: #8fabe3; stroke-width: 3; } .bruits .be-appareil > .be-aiguille { stroke: #a3371f; }
+.be-appareil text { font: 600 16px var(--texte); text-anchor: middle; fill: var(--encre); }
+.be-cible circle { fill: none; stroke: var(--chene); stroke-width: 4; animation: onde 1.8s ease-out infinite; } .be-cible circle:nth-child(2) { animation-delay: 0.6s; } .be-cible circle:nth-child(3) { animation-delay: 1.2s; } .be-cible circle:last-child { fill: var(--chene); stroke: #fff; stroke-width: 3; animation: none; }
+@keyframes onde { from { scale: 0.35; opacity: 1; } to { scale: 1.7; opacity: 0; } }
+[data-anim="non"] .be-cible circle, [data-anim="non"] .vif .be-flux { animation: none; } [data-anim="non"] .be-cible circle:nth-child(n + 2):not(:last-child) { display: none; }
+.bruits .pb-verdict { min-height: 15rem; } @media (max-width: 599px) { .be-appareil text { font-size: 20px; } }

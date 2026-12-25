@@ -1,0 +1,22 @@
+/* Aides : des pièces tombent et s'empilent, puis le voile descend. */
+.v-pieces { background: #f3efe6; animation: partir 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) 1.75s both; --vers: translateY(105%); }
+.v-pieces i { position: absolute; left: 50%; bottom: calc(16% + var(--i) * 4.6vmin); width: 24vmin; height: 6vmin; margin-left: -12vmin; border-radius: 50%; background: #c9924e; box-shadow: 0 1.1vmin 0 #a8723a, inset 0 0 0 0.35vmin #a8723a; animation: tomber-piece 0.48s cubic-bezier(0.5, 0, 0.75, 0) calc(0.2s + var(--i) * 0.17s) both; }
+.v-pieces i:nth-child(even) { margin-left: -11vmin; }
+@keyframes tomber-piece { from { transform: translateY(-110vh); } 82% { transform: translateY(0.6vmin); } to { transform: none; } }
+
+/* Garanties : trois durées s'allongent, un an, deux ans, dix ans. */
+.v-frise { background: var(--papier, #eef1f2); animation: effacer 0.45s ease 1.9s both; }
+[data-anim] .voile.v-frise { display: grid; align-content: center; gap: 4.5vh; padding: 0 10% 0 9%; }
+.v-frise i { position: relative; display: block; height: 3.4vh; width: calc(var(--w) * 78%); background: var(--c); border-radius: 0.4vh; animation: allonger 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) calc(0.25s + var(--i) * 0.28s) both; }
+.v-frise b { position: absolute; left: calc(100% + 1.2vw); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 400 clamp(1.1rem, 3.4vmin, 2.4rem)/1 var(--titre); color: var(--encre); animation: effacer 0.3s reverse calc(0.75s + var(--i) * 0.28s) both; }
+@keyframes allonger { from { width: 0; } }
+
+/* Devis : une feuille se remplit ligne à ligne, se signe, puis s'envole. */
+.v-feuille { background: #e7eef1; animation: partir 0.65s cubic-bezier(0.6, 0, 0.8, 0.4) 1.85s both; --vers: translateY(-105%); }
+[data-anim] .voile.v-feuille { display: grid; place-items: center; }
+.v-feuille div { position: relative; width: 36vmin; height: 48vmin; padding: 5vmin 4vmin; background: #fdfdfb; box-shadow: 0 1.5vmin 4vmin -2vmin rgb(15 27 45 / 0.35); display: grid; align-content: start; gap: 2.4vmin; }
+.v-feuille i { display: block; height: 1.1vmin; border-radius: 1vmin; background: #c3ccd3; width: var(--w); transform-origin: 0 50%; animation: ecrire 0.26s ease-out calc(0.25s + var(--i) * 0.1s) both; }
+.v-feuille i:first-child { height: 2.2vmin; background: #1c3f94; margin-bottom: 1.2vmin; }
+.v-feuille svg { position: absolute; right: 4vmin; bottom: 4vmin; width: 15vmin; overflow: visible; }
+.v-feuille path { fill: none; stroke: #1c3f94; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; animation: tracer 0.5s ease-in-out 1.2s both; }
+@keyframes ecrire { from { transform: scaleX(0); } }

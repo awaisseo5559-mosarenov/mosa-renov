@@ -1,0 +1,19 @@
+/* Peinture intérieure : trois pans de mur se peignent l'un après l'autre, au rouleau, de bas en haut. */
+.v-interieur i { position: absolute; top: 0; bottom: 0; width: 34%; background: #f6f3ec; animation: rentrer 0.85s cubic-bezier(0.7, 0, 0.25, 1) calc(0.35s + var(--i) * 0.32s) both; }
+.v-interieur i:nth-child(1) { left: 0; } .v-interieur i:nth-child(2) { left: 33%; } .v-interieur i:nth-child(3) { left: 66.5%; } .v-interieur i::after { content: ""; position: absolute; inset: auto 0 0; height: 1.5rem; background: linear-gradient(#e9ebe6, #fff 40%, #9aa19b); }
+@keyframes rentrer { from { clip-path: inset(0); } 99% { opacity: 1; } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+/* Plafond : une large bande passe en croisant, comme le rouleau au bout de sa perche. */
+.v-plafond { } .v-plafond path { fill: none; stroke: #c5ced1; stroke-width: 21; stroke-linecap: square; stroke-dasharray: 100 100; } .v-plafond rect { fill: #c5ced1; }
+.v-plafond mask path { stroke: #000; animation: tracer 1.7s cubic-bezier(0.45, 0, 0.4, 1) 0.4s both; } .ouverture-photo.plafonnier .voile { animation: effacer 0.3s 2.1s both; }
+/* Papier peint : quatre lés descendent, le rouleau au bout, puis le décor laisse la place. */
+.v-papier { } .v-papier i { position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 25%); width: 25.2%; background: #efe6d4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='96'%3E%3Cg fill='none' stroke='%235f7f70' stroke-width='2'%3E%3Cpath d='M40 84C36 64 44 48 40 24'/%3E%3Cpath d='M40 62C22 62 18 50 18 42C32 42 40 50 40 62ZM40 74C58 74 62 62 62 54C48 54 40 62 40 74Z' fill='%238aa596'/%3E%3C/g%3E%3Ccircle cx='40' cy='20' r='8' fill='%23c9924e'/%3E%3C/svg%3E"); border-right: 1px solid #c9bb9d; animation: lePose 0.8s cubic-bezier(0.5, 0, 0.2, 1) calc(0.15s + var(--i) * 0.2s) backwards, leParti 0.7s cubic-bezier(0.6, 0, 0.3, 1) calc(1.75s + var(--i) * 0.09s) forwards; }
+.v-papier i::after { content: ""; position: absolute; inset: auto -1px 0; height: 1.7rem; border-radius: 0.2rem; background: linear-gradient(#cdbf9f, #fbf6ea 45%, #a9987a); }
+@keyframes lePose { from { clip-path: inset(0 0 100% 0); } } @keyframes leParti { to { transform: translateY(-101%); visibility: hidden; } }
+/* Toile de verre : la trame se tend, puis la peinture la fait disparaître. */
+.v-toile b { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, #fff 0 4px, transparent 4px 9px), repeating-linear-gradient(-45deg, #dfe5e2 0 4px, #c6cfcb 4px 9px); animation: tendre 1s cubic-bezier(0.3, 0, 0.2, 1) 0.1s backwards, fondre 1.1s ease-in 1.2s forwards; }
+@keyframes tendre { from { background-size: 100% 100%, 100% 100%; transform: scale(1.5) rotate(4deg); opacity: 0; } } @keyframes fondre { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); visibility: hidden; } }
+/* Enduit : trois grands gestes de couteau nettoient la surface. */
+.v-enduit path { fill: none; stroke: #000; stroke-width: 46; stroke-dasharray: 100 100; animation: tracer 0.75s cubic-bezier(0.4, 0, 0.3, 1) calc(0.35s + var(--i) * 0.5s) both; } .ouverture-photo.enduiseur .voile { animation: effacer 0.35s 2s both; } .ouverture-photo.enduiseur img { object-position: 40% 50%; }
+/* Boiseries : les cadres se dessinent au filet, puis le panneau s'ouvre du centre. */
+.v-boiseries rect.fond { fill: #f2f0ea; } .v-boiseries rect.cadre { fill: none; stroke: #b8b3a6; stroke-width: 1.1; vector-effect: none; stroke-dasharray: 100 100; animation: tracer 0.95s ease-in-out calc(0.2s + var(--i) * 0.14s) both; } .v-boiseries g { transform-origin: 50% 50%; animation: effacer 0.8s 1.75s both; }
+.ouverture-photo.boiseur img { object-position: 45% 50%; } .ouverture-photo.plafonnier img { object-position: 70% 60%; } .ouverture-photo.tapissier img { object-position: 46% 50%; }

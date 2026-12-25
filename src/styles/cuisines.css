@@ -1,0 +1,61 @@
+.pb-verdict .verdict-plus { font-weight: 600; } .planbain-choix .reglage { margin-top: 0; }
+
+/* Pose de cuisine : huit portes de placard s'ouvrent sur la pièce. */
+.placards { display: none; }
+[data-anim] .placards { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / repeat(4, 1fr); pointer-events: none; perspective: 1400px; }
+.placards i { background: #e6e9e6; box-shadow: inset 0 0 0 1px #b9c2c4, inset 0 0 0 clamp(0.7rem, 1.4vw, 1.3rem) #f1f3f1, inset 0 0 0 calc(clamp(0.7rem, 1.4vw, 1.3rem) + 1px) #cdd4d5; transform-origin: 0 50%; backface-visibility: hidden; animation: placard 1.15s cubic-bezier(0.6, 0, 0.2, 1) calc(0.45s + var(--i) * 0.11s) both; }
+.placards i:nth-child(even) { transform-origin: 100% 50%; --sens: 1; }
+@keyframes placard { to { transform: rotateY(calc(var(--sens, -1) * 98deg)); visibility: hidden; } }
+[data-anim="non"] .placards i { animation: estomper 0.6s 0.2s both; }
+.montage svg :is(g, rect, path) { transition: opacity 0.4s, transform 0.55s var(--lent); }
+.mo-mur { fill: #f4f1ea; } .mo-laser path { stroke: #c2361f; stroke-width: 1.5; stroke-dasharray: 8 5; } .mo-laser text { font: 600 17px var(--texte); fill: #a3371f; }
+.mo-reseaux path { fill: none; stroke-width: 6; } .mo-eau { stroke: #2f7fc4; } .mo-evac { stroke: #8f9ca6; stroke-width: 12 !important; } .mo-elec { stroke: var(--chene); stroke-width: 3 !important; } .mo-reseaux rect { fill: #fff; stroke: #94682e; stroke-width: 2; }
+.mo-rail { stroke: #5f6d78; stroke-width: 8; } .mo-meuble rect { fill: #47705a; stroke: #f4f1ea; stroke-width: 2; } .mo-meuble path { fill: none; stroke: #f0c890; stroke-width: 4; stroke-linecap: round; } .mo-meuble .mo-pieds { stroke: #8f9ca6; stroke-width: 7; stroke-linecap: butt; }
+.mo-plinthe { fill: #33523f; } .mo-plan { fill: #c48a4c; } .mo-evier path { fill: none; stroke: var(--encre); stroke-width: 5; } .mo-carreaux { fill: none; stroke: #b9b4a6; stroke-width: 1.2; } .mo-hotte { fill: #c3c9cd; stroke: #5f6d78; } .mo-four { fill: var(--encre); } .mo-poignee { stroke: #c3c9cd; stroke-width: 4; } .mo-plaque { fill: var(--encre); }
+.montage .sold-carrelage { fill: #8fabe3; }
+.montage-pas { display: flex; gap: 0.4rem; } .montage-pas button { flex: 1; max-width: 3.6rem; aspect-ratio: 1; border: 0; background: #fff; box-shadow: inset 0 0 0 1px var(--zinc-clair); font: 400 1.5rem/1 var(--titre); color: var(--encre); cursor: pointer; transition: background 0.25s, color 0.25s; } .montage-pas button[aria-pressed="true"] { background: var(--trait); color: #fff; } .montage-pas button:hover:not([aria-pressed="true"]) { background: #f3dfc0; }
+.montage .montage-texte { border: 0; padding-top: 0; min-height: 13.5rem; } .montage-origine { max-width: 30rem; min-height: 4.9rem; }
+
+/* Crédence : les carreaux tombent un à un. */
+.carreaux { display: none; }
+[data-anim] .carreaux { position: absolute; inset: 0; display: grid; grid-template: repeat(4, 1fr) / repeat(6, 1fr); overflow: hidden; pointer-events: none; }
+.carreaux i { background: linear-gradient(135deg, rgb(255 255 255 / 0.5), rgb(0 0 0 / 0.07)), hsl(148 22% calc(33% + var(--v) * 1%)); box-shadow: inset 0 0 0 1.5px #e8e5dc; animation: tomber 0.85s cubic-bezier(0.55, 0, 0.85, 0.4) calc(0.4s + var(--i) * 0.045s) both; }
+@keyframes tomber { to { transform: translateY(130%) rotate(calc(var(--v) * 2.5deg)); opacity: 0; visibility: hidden; } }
+[data-anim="non"] .carreaux i { animation: estomper 0.6s 0.2s both; }
+.cr-mur { fill: #f4f1ea; } .cr-meuble { fill: #efe9dc; stroke: #c9bfa9; stroke-width: 2; } .cr-hotte { fill: #c3c9cd; stroke: #8f9ca6; stroke-width: 1.5; } .cr-plan { fill: #b98148; } .cr-trait { stroke: var(--encre); stroke-width: 4; } .cr-plaque { fill: var(--encre); } .cr-casserole { fill: #d9dee1; stroke: #5f6d78; stroke-width: 5; stroke-linejoin: round; } .cr-plante { fill: #6f8f63; stroke: none; }
+.credence .planbain-choix { gap: 0.95rem; }
+
+/* Plan de travail : la dalle de pierre glisse. */
+.dalle { display: none; }
+[data-anim] .dalle { display: block; position: absolute; inset: 0; pointer-events: none; background: #eeedeb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23878d93' stroke-linecap='round'%3E%3Cpath d='M-20 90C120 60 160 190 290 170S470 250 560 220 720 330 830 300' stroke-width='5' opacity='.45'/%3E%3Cpath d='M-20 112C110 92 170 214 300 190S480 280 570 246' stroke-width='1.6' opacity='.6'/%3E%3Cpath d='M180 520C210 420 330 430 380 340S520 300 600 130 700 60 730 -20' stroke-width='3' opacity='.3'/%3E%3Cpath d='M290 170C330 240 300 300 380 340M560 220C600 190 590 160 600 130' stroke-width='1.5' opacity='.5'/%3E%3Cpath d='M-20 400C90 380 120 460 260 440' stroke-width='2' opacity='.3'/%3E%3C/g%3E%3C/svg%3E") 50% / cover; box-shadow: 0 0 3rem rgb(0 0 0 / 0.45); animation: dalle 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.5s both; }
+.dalle::after { content: ""; position: absolute; inset: 0 auto 0 100%; width: 1.4rem; background: linear-gradient(90deg, #b5b7b8, #d9dada 40%, #8f9294); }
+@keyframes dalle { to { transform: translateX(calc(-101% - 1.5rem)); visibility: hidden; } }
+[data-anim="non"] .dalle { animation: estomper 0.6s 0.2s both; }
+.essais { display: grid; gap: 1.5rem; } .essais .reglage { margin: 0; }
+.essais-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.echantillon { position: relative; aspect-ratio: 1.15; border: 0; padding: 0.7rem; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; overflow: hidden; cursor: pointer; font: 600 1rem/1.2 var(--texte); color: var(--encre); outline: 3px solid transparent; outline-offset: 2px; transition: outline-color 0.25s; }
+.echantillon[aria-pressed="true"] { outline-color: var(--trait); } .echantillon:focus-visible { outline-color: var(--chene); }
+.echantillon--compact, .echantillon--granit { color: #fff; } .echantillon--bois { background-image: repeating-linear-gradient(94deg, rgb(90 50 15 / 0.16) 0 2px, transparent 2px 9px, rgb(255 240 210 / 0.14) 9px 11px, transparent 11px 19px); }
+.echantillon--granit { background-image: radial-gradient(#8d939a 1px, transparent 1.6px), radial-gradient(#23272c 1px, transparent 1.8px); background-size: 9px 11px, 13px 9px; background-position: 0 0, 4px 5px; } .echantillon--quartz { background-image: radial-gradient(#c9c5bb 0.8px, transparent 1.2px); background-size: 8px 8px; }
+.echantillon--marbre { background-image: linear-gradient(117deg, transparent 38%, rgb(120 126 134 / 0.42) 39%, transparent 41.5%, transparent 63%, rgb(120 126 134 / 0.28) 64%, transparent 67%); } .echantillon--quartzite { background-image: linear-gradient(160deg, transparent 22%, rgb(150 120 80 / 0.35) 25%, transparent 31%, transparent 57%, rgb(120 110 95 / 0.35) 60%, transparent 70%); }
+.echantillon--inox { background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.35) 0 1px, transparent 1px 3px); } .echantillon--ceramique { background-image: linear-gradient(140deg, rgb(255 255 255 / 0.25), transparent 60%); }
+.echantillon > span { position: relative; } .echantillon-note { padding: 0.25rem 0.5rem; background: #fff; color: var(--encre); font-size: 0.9375rem; animation: paraitre 0.35s 0.35s both; } .echantillon-note--0 { color: #0b5a47; } .echantillon-note--2 { background: #8f2f1b; color: #fff; }
+.marque { position: absolute; inset: 0; width: 100%; height: 100%; animation: marquer 0.5s 0.1s cubic-bezier(0.2, 0.8, 0.3, 1) both; } @keyframes marquer { from { transform: scale(1.5); opacity: 0; } }
+.marque--0 { display: none; } .marque--1 { opacity: 0.42; } .marque :is(path, circle) { fill: none; stroke: #241307; stroke-width: 2.4; stroke-linecap: round; } .marque--chaud circle { stroke-width: 5; stroke: #3d1c08; } .marque--chaud circle + circle { fill: rgb(61 28 8 / 0.5); stroke: none; } .marque--tache path { fill: rgb(124 22 50 / 0.72); stroke: none; }
+.echantillon--compact .marque :is(path, circle) { stroke: #fff; } .echantillon--granit .marque--tache path, .echantillon--compact .marque--tache path { stroke: none; }
+.essais-fiche { background: var(--trait); color: #fff; padding: clamp(1.4rem, 3vw, 2.75rem); display: grid; align-content: center; justify-items: start; gap: 0.7rem; } .essais-fiche h3 { font: 400 clamp(2rem, 3.2vw, 3.1rem)/1.05 var(--titre); letter-spacing: -0.022em; color: #f0c890; } .essais-fiche p { max-width: 30rem; font-size: 1.0625rem; } .essais-fiche .bouton { background: #fff; color: var(--encre); margin-top: 0.6rem; }
+@media (min-width: 960px) { .essais { grid-template-columns: 1.5fr 1fr; } .essais form { grid-column: 1 / -1; } .echantillon { aspect-ratio: 1.55; padding: 0.9rem; } }
+@media (max-width: 599px) { .echantillon { padding: 0.5rem; aspect-ratio: 0.95; font-size: 0.9375rem; } .echantillon-note { font-size: 0.8125rem; line-height: 1.15; padding: 0.25rem 0.35rem; } }
+
+/* Cuisine ouverte : la cloison s'écarte au milieu. */
+.cloison { display: none; }
+[data-anim] .cloison { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.cloison i { position: absolute; inset: 0 50% 0 0; background: #ddd5c6; box-shadow: inset -0.7rem 0 0 #fff, inset -0.8rem 0 0 #c3b9a6; animation: cloison 1.6s cubic-bezier(0.7, 0, 0.2, 1) 0.5s both; } .cloison i + i { inset: 0 0 0 50%; box-shadow: inset 0.7rem 0 0 #fff, inset 0.8rem 0 0 #c3b9a6; --x: 1; }
+@keyframes cloison { to { transform: translateX(calc(var(--x, -1) * 101%)); visibility: hidden; } }
+[data-anim="non"] .cloison i { animation: estomper 0.6s 0.2s both; }
+.ouvrir .planbain-vue { align-self: center; } .ouvrir-piece, .ouvrir-canape { transition: transform 0.45s var(--lent); } .ouvrir svg g, .ouvrir svg path { transition: opacity 0.4s, transform 0.45s var(--lent); }
+.ouvrir-carre { fill: #dfe8ec; } .ouvrir-lames { stroke: #ead9bd; stroke-width: 1.5; } .ouvrir .pb-sol { fill: #f7ecd9; }
+.ouvrir-meubles rect { fill: #47705a; } .ouvrir-meubles path { stroke: #fff; stroke-width: 2; } .ouvrir-meubles .ouvrir-evier { fill: #dfe7ea; } .ouvrir-meubles circle { fill: none; stroke: #fff; stroke-width: 2.5; }
+.ouvrir-bloc rect { fill: #c48a4c; stroke: var(--encre); stroke-width: 2; } .ouvrir-bloc circle { fill: #fff; stroke: var(--encre); stroke-width: 2; } .ouvrir-cote { stroke: var(--encre); stroke-width: 2; stroke-dasharray: 6 5; } .ouvrir text { font: 600 24px var(--texte); text-anchor: middle; fill: var(--encre); } .ouvrir .pb-cotes text { font-size: 28px; }
+.ouvrir .ouvrir-mur, .ouvrir .pb-mur { fill: none; stroke: var(--trait); stroke-width: 15; } .ouvrir-verre { stroke: #2f7fc4; stroke-width: 6; } .ouvrir-canape rect { fill: #8fabe3; stroke: var(--trait); stroke-width: 2; } .ouvrir-canape .ouvrir-basse { fill: #fff; } .ouvrir-fenetre { stroke: #a8cdec; stroke-width: 9; } .ouvrir .pb-porte { stroke-width: 3; }
+@media (max-width: 599px) { .ouvrir text { font-size: 34px; } .ouvrir .pb-cotes text { font-size: 42px; } .mo-laser text { font-size: 24px; } }

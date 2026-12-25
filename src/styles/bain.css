@@ -1,0 +1,61 @@
+/* Baignoire : le rideau de douche s'ouvre. */
+.rideau { display: none; }
+[data-anim] .rideau { display: block; position: absolute; inset: 0 0 0 0; pointer-events: none; }
+.rideau i { position: absolute; inset: 0; transform-origin: 100% 0; background: repeating-linear-gradient(90deg, #e9eef1 0, #fff 2.4%, #d3dce1 5%, #e9eef1 6.2%); animation: rideau 1.7s cubic-bezier(0.65, 0, 0.2, 1) 0.45s both; }
+.rideau::before { content: ""; position: absolute; inset: 0 0 auto; height: 0.45rem; background: #a9b5bd; z-index: 1; animation: estomper 0.5s 2s both; }
+@keyframes rideau { 0% { transform: none; } 88% { transform: scaleX(0.09); opacity: 1; } 100% { transform: scaleX(0.07); opacity: 0; } }
+[data-anim="non"] .rideau i { animation: estomper 0.6s 0.2s both; }
+.pdou-carreaux { fill: none; stroke: #dbe3e7; stroke-width: 0.6; }
+.pdou g { transition: opacity 0.45s; } .pdou rect { transition: width 0.5s var(--lent); }
+.pdou-baignoire rect { fill: #f4f6f7; stroke: var(--trait); stroke-width: 1.5; } .pdou-baignoire rect + rect { fill: #cfe2f0; } .pdou-baignoire circle { fill: var(--trait); }
+.pdou-douche > rect { fill: #cfe2f0; stroke: var(--trait); stroke-width: 1.5; } .pdou-douche > path { fill: none; stroke: var(--trait); stroke-width: 0.5; opacity: 0.6; } .pdou-douche > circle { fill: var(--trait); }
+.pdou-douche .pdou-pomme { fill: rgb(201 146 78 / 0.35); stroke: #94682e; } .pdou-douche .pdou-vitre { stroke: #2f7fc4; stroke-width: 3; opacity: 1; }
+.pdou-siege rect { fill: #e6c596; stroke: #94682e; } .pdou-siege path { stroke: #94682e; stroke-width: 3.5; }
+.pdou-colonne rect { fill: #e6c596; stroke: var(--trait); stroke-width: 1.5; } .pdou-colonne path, .pdou-colonne circle { fill: none; stroke: var(--trait); } .pdou-linge rect { fill: #fff; } .pdou-linge circle { fill: #dfe7ea; }
+.pdou-fixe :is(rect, ellipse) { fill: #fff; stroke: var(--trait); stroke-width: 1.4; } .pdou-fixe rect:first-child { fill: #e6c596; }
+.pdou text { font: 600 10px var(--texte); text-anchor: middle; fill: var(--encre); } .pdou .pdou-titre { font-size: 13px; paint-order: stroke; stroke: rgb(255 255 255 / 0.85); stroke-width: 4px; }
+
+/* WC suspendu : la photo monte et se pose plus haut que le sol. */
+.suspendre { background: var(--trait); }
+[data-anim="oui"] .suspendre img { animation: suspendre 1.9s cubic-bezier(0.3, 0, 0.1, 1) 0.2s both; }
+@keyframes suspendre { 0% { transform: translateY(101%); } 45%, 62% { transform: translateY(-11%); } 100% { transform: none; } }
+[data-anim="non"] .suspendre img { animation: paraitre 0.6s 0.1s both; }
+.bw-mur { fill: #c8cfd3; stroke: var(--trait); stroke-width: 1.5; transition: fill 0.4s; } .bw-mur--creux { fill: #d99a7e; } .bw-mur--placo { fill: #fff; } .bw-mur--inconnu { fill: #e3e2dc; }
+.bw-traits { fill: none; stroke: #7d878d; stroke-width: 1.4; }
+.bw-bati path { fill: none; stroke: #2f7fc4; stroke-width: 6; } .bw-bati rect { fill: #e9eef1; stroke: #5f6d78; stroke-width: 1.5; } .bw-bati .bw-tuyau { stroke: #8f9ca6; stroke-width: 8; } .bw-bati .bw-pied { stroke: var(--encre); stroke-width: 9; } .bw-bati .bw-vis { stroke: var(--encre); stroke-width: 5; }
+.bw-habillage { fill: #f3ead9; stroke: var(--trait); stroke-width: 1.3; } .bw-plaque { fill: var(--chene); }
+.bw-cuvette { transition: transform 0.4s var(--lent); } .bw-cuvette path { fill: #fff; stroke: var(--trait); stroke-width: 2; } .bw-cuvette .bw-abattant { fill: #dfe7ea; }
+.bw-face { stroke: #c8cfd3; stroke-width: 10; stroke-dasharray: 14 8; }
+.batiwc .loft-cotes path { fill: none; stroke: var(--encre); stroke-width: 1.5; } .batiwc .loft-cotes text { font: 600 18px var(--texte); fill: var(--encre); paint-order: stroke; stroke: rgb(255 255 255 / 0.9); stroke-width: 5px; }
+.batiwc .sold-carrelage { fill: #8fabe3; stroke: var(--trait); }
+.batiwc .pb-verdict strong { font-size: clamp(1.7rem, 2.5vw, 2.3rem); } .verdict-plus { font-weight: 600; } .reglage { border: 0; } .planbain-choix .reglage { margin-top: 0; }
+
+/* Clé en main : on regarde par la serrure, puis la porte s'ouvre. */
+.serrure { background: #16233a; }
+[data-anim="oui"] .serrure img { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Cpath d='M30 4a24 24 0 0 1 12 44l10 48H8l10-48A24 24 0 0 1 30 4Z'/%3E%3C/svg%3E") 50% 46% / auto 34% no-repeat; animation: serrure 1.9s cubic-bezier(0.8, 0, 0.3, 1) 0.6s both; }
+@keyframes serrure { 0% { mask-size: auto 34%; } 99.9% { mask-size: auto 1500%; } 100% { mask: none; } }
+[data-anim="non"] .serrure img { animation: paraitre 0.6s 0.1s both; }
+.quinze { display: grid; gap: 2rem; }
+.quinze-cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; align-content: start; }
+.quinze-nom { font-weight: 600; color: var(--gris); padding-bottom: 0.25rem; }
+.quinze-cal button { aspect-ratio: 1.25; border: 0; background: #fff; box-shadow: inset 0 0 0 1px var(--zinc-clair); color: var(--encre); font: 400 clamp(1.5rem, 2.5vw, 2.3rem)/1 var(--titre); cursor: pointer; transition: background 0.25s, color 0.25s; }
+.quinze-cal button:hover { background: #f3dfc0; } .quinze-cal .fait { background: #ecd5b1; } .quinze-cal button[aria-pressed="true"] { background: var(--trait); color: #fff; }
+.quinze-fiche { background: var(--trait); color: #fff; padding: clamp(1.5rem, 3.2vw, 3rem); display: grid; align-content: center; min-height: 20rem; }
+.quinze-fiche h3 { font: 400 clamp(1.9rem, 3vw, 3rem)/1.05 var(--titre); letter-spacing: -0.022em; color: #f0c890; margin-block: 0.4rem 0.6rem; }
+.quinze-metier { font-weight: 600; margin-bottom: 0.4rem; } .quinze-fiche > p:nth-of-type(3) { max-width: 30rem; font-size: 1.0625rem; min-height: 5.2rem; }
+.quinze-suite { display: flex; gap: 0.6rem; margin-top: 1.2rem; } .quinze-suite button { padding: 0.65rem 1.2rem; border: 0; background: #fff; color: var(--encre); font: 600 1rem var(--texte); cursor: pointer; } .quinze-suite button:disabled { opacity: 0.4; cursor: default; }
+@media (min-width: 900px) { .quinze { grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); } }
+
+/* Salle d'eau : la porte coulisse dans le mur. */
+.coulissante { display: none; }
+[data-anim] .coulissante { display: block; position: absolute; inset: 0; background: linear-gradient(90deg, #fbfaf6 0 2px, transparent 2px) 0 0 / 12.5% 100%, #e7e4da; pointer-events: none; animation: glisser 1.4s cubic-bezier(0.65, 0, 0.2, 1) 0.45s both; }
+.coulissante::after { content: ""; position: absolute; right: 5%; top: 44%; width: 0.65rem; height: 12%; background: var(--encre); }
+@keyframes glisser { to { transform: translateX(-101%); visibility: hidden; } }
+[data-anim="non"] .coulissante { animation: estomper 0.6s 0.2s both; }
+.petits g { transition: transform 0.6s var(--lent), opacity 0.35s; }
+.petits-bain :is(rect) { fill: #cfe2f0; stroke: var(--trait); stroke-width: 1.5; } .petits-bain path { fill: none; stroke: var(--trait); stroke-width: 0.6; opacity: 0.6; } .petits-bain circle { fill: var(--trait); }
+.petits-wc rect { fill: #e2e8ea; stroke: var(--trait); stroke-width: 1.2; } :is(.petits-wc, .petits-eau) ellipse { fill: #fff; stroke: var(--trait); stroke-width: 1.2; } .petits-eau rect { fill: #e6c596; stroke: var(--trait); stroke-width: 1.2; }
+.petits text { font-family: var(--texte); font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--encre); paint-order: stroke; stroke: rgb(255 255 255 / 0.85); stroke-width: 4px; }
+.petits .pb-cotes text { font-size: 13px; fill: var(--gris); } .petits .pb-mur { stroke-width: 7; }
+.petits-coulisse { stroke: var(--chene); stroke-width: 4; } .petits-pente { stroke: #a3371f; stroke-width: 1.6; stroke-dasharray: 6 5; } .petits-libre { fill: rgb(201 146 78 / 0.18); stroke: #94682e; stroke-dasharray: 5 4; }
+@media (max-width: 599px) { .batiwc .loft-cotes text { font-size: 25px; } }

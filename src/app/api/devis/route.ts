@@ -1,0 +1,69 @@
+import { appendFile, mkdir } from "node:fs/promises";
+
+/**
+ * Demande de devis. Envoi par e-mail via Resend quand RESEND_API_KEY, DEVIS_DE et DEVIS_VERS
+ * sont définis. En développement, la demande est écrite dans .demandes/devis.jsonl.
+ */
+const essais = new Map<string, number[]>();
+
+function tropDEssais(ip: string) {
+  const maintenant = Date.now();
+  if (essais.size > 5000) essais.clear();
+  const recents = (essais.get(ip) ?? []).filter((t) => maintenant - t < 600_000);
+  essais.set(ip, [...recents, maintenant]);
+  return recents.length >= 5;
+}
+
+const erreur = (texte: string, status: number) => Response.json({ erreur: texte }, { status });
+
+export async function POST(req: Request) {
+  const brut = await req.text();
+  if (brut.length > 8000) return erreur("Le message est trop long.", 413);
+  let corps: Record<string, unknown>;
+  try {
+    corps = JSON.parse(brut);
+    if (!corps || typeof corps !== "object") throw 0;
+  } catch {
+    return erreur("La demande est illisible.", 400);
+  }
+
+  const lire = (cle: string, max: number) => String(corps[cle] ?? "").replace(/[\r\n\t]+/g, cle === "message" ? "\n" : " ").trim().slice(0, max);
+  if (lire("site", 50)) return Response.json({ ok: true }); // champ piège rempli par un robot
+
+  const contact = lire("contact", 120);
+  const d = {
+    demande: lire("demande", 10) === "question" ? "question" : "devis",
+    bien: lire("bien", 60), surface: lire("surface", 6), codePostal: lire("codePostal", 5), travaux: lire("travaux", 60),
+    nom: lire("nom", 80), telephone: lire("telephone", 18) || (contact.includes("@") ? "" : contact.slice(0, 18)),
+    email: lire("email", 120) || (contact.includes("@") ? contact : ""), message: lire("message", 2000), page: lire("page", 160),
+  };
+  const question = d.demande === "question";
+  if (!d.nom) return erreur("Il manque votre nom.", 422);
+  if (question && !d.message) return erreur("Il manque votre question.", 422);
+  if (!question && !/^\d{5}$/.test(d.codePostal)) return erreur("Le code postal doit compter cinq chiffres.", 422);
+  if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) return erreur("L’adresse e-mail semble incorrecte.", 422);
+  if (!(question && d.email) && d.telephone.replace(/\D/g, "").length < 10) return erreur(question ? "Indiquez un téléphone ou un e-mail complet." : "Le numéro de téléphone semble incomplet.", 422);
+
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
+  if (tropDEssais(ip)) return erreur("Plusieurs demandes viennent d’être envoyées. Réessayez dans dix minutes.", 429);
+
+  const { RESEND_API_KEY, DEVIS_DE, DEVIS_VERS, NODE_ENV } = process.env;
+  if (RESEND_API_KEY && DEVIS_DE && DEVIS_VERS) {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: DEVIS_DE, to: [DEVIS_VERS], ...(d.email && { reply_to: d.email }),
+        subject: question ? `Question de ${d.nom}` : `Devis : ${d.travaux || d.bien}, ${d.codePostal} (${d.nom})`,
+        text: Object.entries(d).map(([k, v]) => `${k} : ${v || "non précisé"}`).join("\n"),
+      }),
+    }).catch(() => null);
+    return r?.ok ? Response.json({ ok: true }) : erreur("L’envoi a échoué de notre côté. Réessayez dans un instant.", 502);
+  }
+  if (NODE_ENV !== "production") {
+    await mkdir(".demandes", { recursive: true });
+    await appendFile(".demandes/devis.jsonl", `${JSON.stringify({ date: new Date().toISOString(), ...d })}\n`);
+    return Response.json({ ok: true });
+  }
+  return erreur("Le formulaire n’est pas encore relié à une adresse e-mail.", 503);
+}

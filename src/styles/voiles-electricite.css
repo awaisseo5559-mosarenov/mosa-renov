@@ -1,0 +1,16 @@
+/* Rénovation électrique : les gaines de couleur courent sur le mur gris, puis le mur se referme en trois bandes. */
+.v-gaines rect { fill: #cfd3d1; animation: partir 0.8s cubic-bezier(0.7, 0, 0.2, 1) calc(1.55s + var(--i) * 0.1s) both; }
+.v-gaines g { animation: effacer 0.35s 1.45s both; } .v-gaines path { fill: none; stroke: var(--c); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 100; animation: tracer 1.15s cubic-bezier(0.5, 0, 0.3, 1) calc(0.15s + var(--i) * 0.1s) both; }
+/* Mise aux normes : une barre de lumière balaie le mur et le plan devient réel. */
+.v-scan b { position: absolute; inset: 0; background: #13294f linear-gradient(90deg, rgb(143 179 224 / 0.25) 1px, transparent 1px) 0 0 / 3rem 3rem; animation: balayer 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.25s both; } .v-scan b::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(143 179 224 / 0.25) 1px, transparent 1px) 0 0 / 3rem 3rem; }
+.v-scan i { position: absolute; inset-block: 0; left: 0; width: 100%; border-left: 3px solid #a8ffd0; box-shadow: -14px 0 50px 8px rgb(168 255 208 / 0.55); animation: barre 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.25s both; }
+@keyframes balayer { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); } } @keyframes barre { to { transform: translateX(100%); visibility: hidden; } }
+/* Tableau : des rangées de modules basculent l'une après l'autre, comme des disjoncteurs que l'on relève. */
+.v-modules { grid-template: repeat(4, 1fr) / repeat(9, 1fr); perspective: 60rem; } [data-anim] .voile.v-modules { display: grid; }
+.v-modules i { background: #eceff0; border: 1px solid #c4ccd0; position: relative; animation: relever 0.6s cubic-bezier(0.6, 0, 0.3, 1) calc(0.25s + var(--i) * 0.035s) both; transform-origin: 50% 0; } .v-modules i::before { content: ""; position: absolute; left: 32%; right: 32%; top: 24%; height: 30%; background: #1c3f94; } .v-modules i:nth-child(9n + 1)::before { background: #c9924e; }
+@keyframes relever { to { transform: rotateX(-92deg); visibility: hidden; } }
+/* Spots : la pièce est noire, les points s'allument un par un. */
+.v-spots ellipse { transform-box: fill-box; transform-origin: center; animation: eclairer 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) calc(0.35s + var(--i) * 0.2s) both; } .ouverture-photo.spoteur .voile { animation: effacer 0.8s 1.75s both; }
+@keyframes eclairer { from { transform: scale(0); opacity: 0; } 25% { opacity: 1; } }
+/* Borne : la charge monte barre après barre, de gauche à droite. */
+.v-charge { gap: 0; } [data-anim] .voile.v-charge { display: flex; } .v-charge i { flex: 1; background: #16342c; border-right: 2px solid #0d221d; position: relative; animation: effacer 0.12s calc(0.72s + var(--i) * 0.13s) both; } .v-charge i::after { content: ""; position: absolute; inset: 0; background: #7fd0a0; transform-origin: 0 50%; animation: pousser 0.26s linear calc(0.4s + var(--i) * 0.13s) both; }

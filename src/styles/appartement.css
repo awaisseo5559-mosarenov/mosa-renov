@@ -1,0 +1,74 @@
+/* Loft : les carreaux de l'atelier deviennent clairs l'un après l'autre. */
+.carreaux-atelier { display: none; }
+[data-anim] .carreaux-atelier { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(5, 1fr); pointer-events: none; }
+.carreaux-atelier i { background: #cfdbdf; box-shadow: inset 0 0 0 3px #1b2530; animation: carreau 0.8s ease-out calc(0.3s + var(--o) * 0.085s) both; }
+@keyframes carreau { 60% { background: transparent; opacity: 1; } 100% { background: transparent; opacity: 0; } }
+[data-anim="non"] .carreaux-atelier i { animation: estomper 0.5s 0.2s both; }
+
+.loft-air { fill: #fff; transition: y 0.4s var(--lent), height 0.4s var(--lent); }
+.loft-baie rect { fill: #d5e6f3; stroke: var(--encre); stroke-width: 4; } .loft-baie path { fill: none; stroke: var(--encre); stroke-width: 2; }
+.loft :is(g) { transition: transform 0.4s var(--lent), opacity 0.4s; }
+.loft-mezz > rect { fill: #d9a768; stroke: var(--trait); stroke-width: 1.5; }
+.loft-garde, .loft-marches { fill: none; stroke: var(--encre); stroke-width: 2; } .loft-marches { stroke-width: 5; }
+.loft-lit rect { fill: #a9bfa9; stroke: var(--trait); stroke-width: 1.5; } .loft-lit rect:last-child { fill: #fff; }
+.loft-meubles :is(rect, path) { fill: #f0d9ba; stroke: var(--trait); stroke-width: 1.5; }
+.loft-corps { fill: var(--trait); }
+.loft-murs { fill: none; stroke: #b0705a; stroke-width: 12; } .loft-sol { fill: none; stroke: var(--zinc); stroke-width: 10; }
+.loft-cotes path { fill: none; stroke: var(--encre); stroke-width: 1.5; }
+:is(.loft-cotes, .mans) text { font: 600 19px var(--texte); fill: var(--encre); paint-order: stroke; stroke: rgb(255 255 255 / 0.9); stroke-width: 5px; stroke-linejoin: round; }
+.verdict-plus { font-weight: 600; }
+.reglage { border: 0; }
+.planbain-choix .reglage { margin-top: 0; }
+
+/* Luxe : un filet d'or se dessine, puis le cadre s'ouvre. */
+.cadre-or { background: #23150f; }
+.cadre-or-filet { display: none; }
+[data-anim="oui"] .cadre-or img { animation: cadre 1.5s cubic-bezier(0.7, 0, 0.15, 1) 0.95s both; }
+[data-anim="oui"] .cadre-or-filet { display: block; position: absolute; inset: 14%; width: 72%; height: 72%; overflow: visible; fill: none; stroke: #d9b36a; stroke-width: 3; }
+[data-anim="oui"] .cadre-or-filet rect { stroke-dasharray: 100; animation: filet 1s ease-in-out 0.15s both, estomper 0.6s 1.25s forwards; vector-effect: non-scaling-stroke; }
+@keyframes filet { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes cadre { from { clip-path: inset(14%); } to { clip-path: inset(0); } }
+[data-anim="non"] .cadre-or img { animation: paraitre 0.7s 0.2s both; }
+
+.ambiance .planbain-vue { padding: 0; }
+.ambiance :is(rect, path) { transition: fill 0.6s, stroke 0.6s; }
+.amb-mur { fill: var(--mur); } .amb-corniche { fill: var(--mur-clair); stroke: var(--mur-ombre); }
+.amb-panneau { fill: none; stroke: var(--mur-ombre); stroke-width: 2.5; } .amb-cimaise { stroke: var(--mur-clair); stroke-width: 5; } .amb-plinthe { fill: var(--mur-clair); stroke: var(--mur-ombre); }
+.amb-metal path { fill: var(--metal); } .amb-tige { fill: none; stroke: var(--metal); stroke-width: 3.5; }
+.amb-glace { fill: #dfe8ea; } .amb-reflet { stroke: #fff; stroke-width: 7; opacity: 0.6; }
+.amb-marbre { fill: #f2f0ed; stroke: #a7a49d; stroke-width: 1.5; } .amb-veines { fill: none; stroke: #a7a49d; stroke-width: 1.2; } .amb-foyer { fill: #1c1a19; }
+.amb-abat { fill: #fbeccb; }
+.amb-sol path { fill: none; stroke: #6c4522; stroke-width: 1.1; opacity: 0.75; } [data-anim] .amb-sol { animation: paraitre 0.5s both; }
+.amb-hongrie { fill: #c98f52; } .amb-versailles { fill: #b47c46; } .amb-marbre + path { stroke: #a7a49d; }
+.amb-sol .amb-marbre { stroke: none; } .amb-sol .amb-cabochons path { fill: #1f2428; stroke: none; opacity: 1; }
+.amb-fauteuil path { fill: #e6ddcd; stroke: #8f8069; stroke-width: 1.8; } .amb-pieds { stroke: var(--metal); stroke-width: 5; }
+.amb-vase { fill: #f7f4ee; stroke: #8f8069; } .amb-feuille { fill: #5f7d5c; stroke: #34503a; }
+.ambiance .pb-verdict p + p { color: var(--gris); }
+
+/* Chambre de bonne : une fenêtre de toit s'ouvre. */
+.lucarne { background: #7d8b97 repeating-linear-gradient(90deg, #6f7d89 0 3px, transparent 3px 74px); }
+[data-anim="oui"] .lucarne img { animation: lucarne 1.7s cubic-bezier(0.7, 0, 0.15, 1) 0.4s both; }
+@keyframes lucarne { 0% { clip-path: polygon(44% 28%, 66% 28%, 60% 66%, 38% 66%); } 22% { clip-path: polygon(43% 26%, 67% 26%, 61% 68%, 37% 68%); } 100% { clip-path: polygon(0% -10%, 120% -10%, 110% 110%, -20% 110%); } }
+[data-anim="non"] .lucarne img { animation: paraitre 0.7s 0.2s both; }
+.mans-toit { fill: #8795a1; stroke: var(--encre); stroke-width: 1.5; } .mans-piece { fill: #fff; } .mans-perdu { fill: #f0cdbf; }
+.mans-ligne { stroke: #a3371f; stroke-width: 2; stroke-dasharray: 8 6; }
+.mans-sol { stroke: #b47c46; stroke-width: 10; } .mans-lit rect { fill: #a9bfa9; stroke: var(--trait); stroke-width: 1.5; } .mans-lit rect + rect { fill: #f0d9ba; }
+.mans .pb-verdict strong { color: var(--plaque); } .mans .pb-verdict--non strong { color: #9a3412; } .mans .pb-verdict--non p { color: inherit; }
+
+/* Ancien : les papiers peints se décollent. */
+.papiers { display: none; }
+[data-anim] .papiers { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
+.papiers i { background-color: #d8c9a5; background-image: radial-gradient(circle at 50% 30%, #b29a66 0 5px, transparent 6px), radial-gradient(ellipse at 50% 72%, #8b9b72 0 7px, transparent 8px); background-size: 46px 60px; transform-origin: 0 100%; animation: decoller 1.1s cubic-bezier(0.6, 0, 0.8, 0.4) calc(0.35s + var(--o) * 0.19s) both; }
+.papiers i:nth-child(even) { background-color: #cfbd93; transform-origin: 100% 100%; }
+@keyframes decoller { 0% { transform: none; } 25% { transform: translateY(3%) rotate(1.4deg); } 100% { transform: translateY(112%) rotate(5deg); visibility: hidden; } }
+[data-anim="non"] .papiers i { animation: estomper 0.5s 0.2s both; }
+.epoq-cote { font: 600 20px var(--texte); fill: var(--gris); }
+[data-anim] .epoq-mur { animation: paraitre 0.45s both; }
+.epoq-bois { fill: #e9dcc2; } .epoq-bois-trait { fill: #a97438; stroke: #6c4522; stroke-width: 1.5; } .epoq-pierres { fill: #c8bda6; stroke: #95876a; }
+.epoq-pierre { fill: #ecdfc3; } .epoq-brique { fill: #bd6a4d; } .epoq-beton { fill: #b9c0c4; } .epoq-isole { fill: #b9c0c4; }
+.epoq-joints { fill: none; stroke: #a8956a; stroke-width: 3; } .epoq-brique + .epoq-joints { stroke: #efe3d3; }
+.epoq-grains { fill: none; stroke: #7d878d; stroke-width: 2.5; } .epoq-mousse { fill: #f6f3ea; stroke: #cbc4b0; } .epoq-platre { fill: #fff; stroke: #cbc4b0; }
+.epoq-enduit { fill: #fffaf0; stroke: #a8956a; }
+.epoq-texte h3 { margin-top: 1.1rem; font-weight: 600; font-size: 1rem; } .epoq-texte ul { margin-top: 0.3rem; display: grid; gap: 0.2rem; } .epoq-texte li::before { content: "□ "; color: var(--trait); }
+@media (min-width: 900px) { .epoq-texte { min-height: 27rem; } }
+@media (max-width: 599px) { :is(.loft-cotes, .mans) text, .epoq-cote { font-size: 26px; } }

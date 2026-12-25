@@ -1,0 +1,34 @@
+/* Ouvertures des pages de zones : une carte qui se trace, une zone qui se colore, puis la carte plonge sur la zone et s'efface devant la photo. */
+.v-carte { background: #eef1f2; animation: effacer 0.55s ease-in 1.85s both; }
+.v-carte svg { position: absolute; inset: 6vmin; width: calc(100% - 12vmin); height: calc(100% - 12vmin); overflow: visible; }
+.v-carte .zoom { animation: plonger 0.95s cubic-bezier(0.55, 0, 0.25, 1) 1.15s both; }
+.v-carte path, .v-carte polygon { fill: #1c3f9408; stroke: #1c3f94; stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 100; animation: tracer 0.75s ease-out calc(0.1s + var(--d, 0s)) both; }
+.v-carte .cible { stroke: #c9924e; stroke-width: 2.5px; animation: tracer 0.75s ease-out calc(0.1s + var(--d, 0s)) both, remplir 0.45s ease-out 0.85s both; }
+.v-carte text { font: 600 34px var(--titre); fill: #fff; text-anchor: middle; animation: apparaitre 0.3s ease-out 1s both; }
+.v-carte--region text { font-size: 22px; }
+.v-carte .point { fill: #c2452d; animation: apparaitre 0.25s ease-out 0.95s both; }
+.v-carte .onde { fill: none; stroke: #c2452d; stroke-width: 1.5px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: onde 1s ease-out 0.95s both; }
+@keyframes remplir { from { fill: #c9924e00; } to { fill: #c9924e; } }
+@keyframes apparaitre { from { opacity: 0; } to { opacity: 1; } }
+@keyframes plonger { to { transform: scale(5); opacity: 0.25; } }
+@keyframes onde { from { transform: scale(0.4); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+
+/* Carte des départements, sur la page des zones. */
+.carte-idf { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 900px) { .carte-idf { grid-template-columns: 1.15fr 1fr; gap: 3rem; } }
+.carte-idf svg { width: 100%; height: auto; overflow: visible; }
+.carte-idf svg polygon { fill: var(--zinc-clair, #d9dfe2); stroke: var(--craie); stroke-width: 2.5; stroke-linejoin: round; transition: fill 0.25s; }
+.carte-idf svg text { font: 600 17px var(--texte); text-anchor: middle; fill: var(--encre); pointer-events: none; transition: fill 0.25s; }
+.carte-idf svg a:is(:hover, :focus-visible) polygon { fill: var(--trait); }
+.carte-idf svg a:is(:hover, :focus-visible) text { fill: #fff; }
+.carte-idf svg a:focus-visible { outline: none; }
+.carte-idf svg [data-d="75"] polygon { fill: var(--trait); }
+.carte-idf svg [data-d="75"] text { fill: #fff; }
+.carte-idf svg :is([data-d="75"], [data-d="92"], [data-d="93"], [data-d="94"]) text { font-size: 12.5px; }
+.carte-idf svg a[data-d="75"]:is(:hover, :focus-visible) polygon { fill: var(--chene); }
+.carte-idf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+.carte-idf li { display: grid; gap: 0.15rem; padding-bottom: 0.85rem; border-bottom: 1px solid #0f1b2d1a; }
+.carte-idf li > a { font: 600 1.1rem/1.25 var(--texte); text-decoration: none; }
+.carte-idf li > a b { display: inline-block; min-width: 2.2em; color: var(--trait); }
+.carte-idf li > span { padding-left: 2.6em; color: var(--gris); font-size: 0.98rem; }
+.carte-idf li > span a { color: inherit; }
