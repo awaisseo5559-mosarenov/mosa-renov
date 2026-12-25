@@ -30,10 +30,9 @@ export const viewport: Viewport = { themeColor: "#eef1f2", colorScheme: "light" 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning className={`${titrage.variable} ${texte.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: scriptAnim }} />
-      </head>
       <body>
+        {/* Dans body et pas dans head : un hébergeur qui ajoute une ligne dans head (Netlify) ferait échouer l’hydratation et couperait les animations. */}
+        <script dangerouslySetInnerHTML={{ __html: scriptAnim }} />
         <a className="evitement" href="#contenu">Aller au contenu</a>
         <Entete />
         <main id="contenu">{children}</main>

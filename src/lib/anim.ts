@@ -8,6 +8,17 @@ export const scriptAnim = `(function(){var c;try{c=localStorage.getItem("${CLE}"
 var r=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var d=document.documentElement;d.dataset.anim=c||(r?"non":"oui");d.dataset.reduit=r?"oui":"non"})()`;
 
+/** Si React a dû redessiner toute la page, les attributs de <html> sont perdus : on les remet. */
+export function retablirAnimations() {
+  const d = document.documentElement;
+  if (d.dataset.anim) return;
+  let choix: string | null = null;
+  try { choix = localStorage.getItem(CLE); } catch {}
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  d.dataset.anim = choix || (reduit ? "non" : "oui");
+  d.dataset.reduit = reduit ? "oui" : "non";
+}
+
 export const animationsActives = () => document.documentElement.dataset.anim === "oui";
 
 export function basculerAnimations() {

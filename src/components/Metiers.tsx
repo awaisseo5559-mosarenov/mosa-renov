@@ -8,6 +8,11 @@ type Metier = { chemin: string; nom: string; image: string; alt: string; texte: 
 
 export default function Metiers({ liste }: { liste: Metier[] }) {
   const [actif, setActif] = useState(0);
+  // La photo ne change que lorsque la suivante est chargée : jamais de cadre vide.
+  const [chargees, setChargees] = useState<number[]>([]);
+  const [montree, setMontree] = useState(0);
+  const [proche, setProche] = useState(false);
+  if (montree !== actif && chargees.includes(actif)) setMontree(actif);
   const ul = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -17,14 +22,17 @@ export default function Metiers({ liste }: { liste: Metier[] }) {
       { rootMargin: "-42% 0px -57% 0px" },
     );
     lignes.forEach((l) => io.observe(l));
-    return () => io.disconnect();
+    // Un écran et demi avant la section, toutes les photos commencent à charger.
+    const avance = new IntersectionObserver(([v]) => { if (v.isIntersecting) { setProche(true); avance.disconnect(); } }, { rootMargin: "150% 0px" });
+    avance.observe(ul.current!);
+    return () => { io.disconnect(); avance.disconnect(); };
   }, []);
 
   return (
     <div className="metiers-corps">
       <div className="metiers-images" aria-hidden="true">
         {liste.map((m, i) => (
-          <Image key={m.image} src={`/images/${m.image}.webp`} alt="" fill sizes="(min-width: 900px) 38vw, 1px" loading="lazy" className={i === actif ? "actif" : undefined} />
+          <Image key={m.image} src={`/images/${m.image}.webp`} alt="" fill sizes="(min-width: 900px) 38vw, 1px" loading={proche ? "eager" : "lazy"} onLoad={() => setChargees((c) => (c.includes(i) ? c : [...c, i]))} className={i === montree ? "actif" : undefined} />
         ))}
       </div>
       <ul className="metiers-liste" ref={ul}>

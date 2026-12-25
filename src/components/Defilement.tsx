@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
-import { animationsActives } from "@/lib/anim";
+import { useEffect, useLayoutEffect } from "react";
+import { animationsActives, retablirAnimations } from "@/lib/anim";
 
 /** Défilement adouci à la molette, uniquement sur ordinateur et si l'animation est acceptée. */
 export default function Defilement() {
+  useLayoutEffect(retablirAnimations, []);
   useEffect(() => {
     if (!matchMedia("(pointer: fine)").matches || !animationsActives()) return;
     let arreter = () => {};
