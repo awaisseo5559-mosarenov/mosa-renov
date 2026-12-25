@@ -4,8 +4,8 @@
 .banc svg .g { fill: var(--gris); font-weight: 500; } .banc svg .t { font: 400 38px var(--titre); fill: var(--trait); } .banc svg .b { fill: #fff; }
 .banc .mur { fill: #f6f3ec; } .banc .ligne { fill: none; stroke: var(--trait); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .banc .fine { fill: none; stroke: var(--gris); stroke-width: 1.2; } .banc .cote { fill: none; stroke: var(--gris); stroke-width: 1.2; stroke-dasharray: 5 5; }
 .banc .va { transition: x 0.45s var(--lent), y 0.45s var(--lent), width 0.45s var(--lent), height 0.45s var(--lent), transform 0.45s var(--lent), fill 0.35s, opacity 0.35s, d 0.45s var(--lent), cx 0.45s var(--lent), cy 0.45s var(--lent), r 0.45s var(--lent); }
-.banc .pb-verdict { min-height: 13rem; } .banc .pb-verdict strong { font-size: clamp(1.7rem, 2.5vw, 2.4rem); line-height: 1.08; } .banc .pb-verdict p { max-width: 30rem; }
-@media (max-width: 599px) { .banc svg text { font-size: 21px; } .banc svg .t { font-size: 44px; } .banc .pb-verdict { min-height: 15rem; } .banc .planbain-vue { margin-inline: -0.75rem; } }
+.banc .pb-verdict { min-height: 9.5rem; } .banc .pb-verdict strong { font-size: clamp(1.7rem, 2.5vw, 2.4rem); line-height: 1.08; } .banc .pb-verdict p { max-width: 30rem; }
+@media (max-width: 599px) { .banc svg text { font-size: 21px; } .banc svg .t { font-size: 44px; } .banc .pb-verdict { min-height: 12rem; } .banc .planbain-vue { margin-inline: -0.75rem; } }
 [data-anim="non"] .banc .va { transition: none; }
 
 /* Ouvertures : le voile cache la photo, puis chaque métier l'enlève à sa façon. Sans JavaScript, rien ne s'affiche. */
