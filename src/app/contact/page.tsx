@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DevisComplet, metaPage } from "@/components/Blocs";
-import Legal, { Info } from "@/components/Legal";
+import Legal from "@/components/Legal";
 import { enfants, page } from "@/content/arborescence";
 import { site, telephoneLisible } from "@/content/site";
 import { grapheContact } from "@/lib/schema";
@@ -14,14 +14,14 @@ const departements = enfants("/zones-intervention/");
 export default function Page() {
   return (
     <Legal chemin={C} schema={grapheContact(page(C), meta)} classe="legal--contact" titre="Contacter votre entreprise de rénovation" apres={<DevisComplet />}
-      chapo="Une rénovation à prévoir, une question, un devis d’une autre entreprise à relire : laissez-nous un mot dans le formulaire en bas de page ou appelez. Nous vous rappelons pour fixer une visite, à Paris comme dans toute l’Île-de-France.">
+      chapo={`Une rénovation à prévoir, une question, un devis d’une autre entreprise à relire : laissez-nous un mot dans le formulaire en bas de page${site.telephone ? " ou appelez" : ""}. Nous vous rappelons pour fixer une visite, à Paris comme dans toute l’Île-de-France.`}>
       <section>
         <h2>Nous joindre</h2>
         <dl>
-          <dt>Téléphone</dt><dd>{site.telephone ? <a href={`tel:${site.telephone}`}>{telephoneLisible(site.telephone)}</a> : <Info v={null} />}</dd>
-          <dt>E-mail</dt><dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Info v={null} />}</dd>
-          <dt>Adresse</dt><dd><Info v={site.adresse && `${site.adresse.rue}, ${site.adresse.codePostal} ${site.adresse.ville}`} /></dd>
-          <dt>Le plus simple</dt><dd>Le formulaire en bas de cette page : quelques lignes, et nous vous rappelons.</dd>
+          {site.telephone && <><dt>Téléphone</dt><dd><a href={`tel:${site.telephone}`}>{telephoneLisible(site.telephone)}</a></dd></>}
+          {site.email && <><dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></>}
+          {site.adresse && <><dt>Adresse</dt><dd>{`${site.adresse.rue}, ${site.adresse.codePostal} ${site.adresse.ville}`}</dd></>}
+          <dt>{site.telephone ? "Le plus simple" : "Par écrit"}</dt><dd>Le formulaire en bas de cette page : quelques lignes, et nous vous rappelons.</dd>
         </dl>
       </section>
       <section>

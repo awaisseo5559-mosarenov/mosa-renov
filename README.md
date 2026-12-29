@@ -15,7 +15,7 @@ npm run dev
 | Domaine public et envoi des devis | `.env.local`, modèle dans `.env.example` |
 
 Une page de l'arborescence reste en `noindex` et hors du sitemap tant qu'elle n'a pas `pret: true`.
-Sans `NEXT_PUBLIC_SITE_URL`, tout le site est en `noindex`.
+Le site est visible des moteurs en production. `NEXT_PUBLIC_INDEXATION=non` met tout en `noindex`.
 
 Sources : contours des arrondissements, opendata.paris.fr (ODbL). Photos d'illustration, Unsplash :
 1505409628601-edc9af17fda6, 1606591354685-c4549562f441, 1693985120993-e9b203ce7631, 1576446470246-499c738d1c8e,

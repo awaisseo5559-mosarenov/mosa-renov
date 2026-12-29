@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { metaPage } from "@/components/Blocs";
 import Legal, { Info } from "@/components/Legal";
-import { site, telephoneLisible } from "@/content/site";
+import { mentionsPretes, site, telephoneLisible } from "@/content/site";
 
 const C = "/mentions-legales/";
-export const metadata = metaPage({ titre: "Mentions légales | Mosa Renov", description: "Mentions légales du site Mosa Renov, entreprise de rénovation à Paris et en Île-de-France : éditeur, directeur de la publication, hébergeur, assurance." }, C);
+export const metadata = { ...metaPage({ titre: "Mentions légales | Mosa Renov", description: "Mentions légales du site Mosa Renov, entreprise de rénovation à Paris et en Île-de-France : éditeur, directeur de la publication, hébergeur, assurance." }, C), ...(!mentionsPretes && { robots: { index: false, follow: true } }) };
 
 export default function Page() {
   const a = site.adresse;

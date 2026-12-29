@@ -3,13 +3,14 @@
  * Tout ce qui vaut `null` est masqué du site et des données structurées :
  * rien n'est inventé, il suffit de remplir la ligne pour que l'information apparaisse partout.
  */
-const url = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+const url = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "")
+  || (process.env.NODE_ENV === "production" ? "https://mosarenov.fr" : "http://localhost:3000");
 
 export const site = {
   nom: "Mosa Renov",
-  url: url ?? "http://localhost:3000",
-  /** Sans domaine configuré, le site demande aux moteurs de ne pas l'indexer. */
-  indexable: Boolean(url),
+  url,
+  /** Visible des moteurs en production. NEXT_PUBLIC_INDEXATION=non cache tout le site. */
+  indexable: process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_INDEXATION !== "non",
   telephone: null as string | null, // format "+33612345678"
   email: null as string | null,
   adresse: null as null | { rue: string; codePostal: string; ville: string },
@@ -25,6 +26,9 @@ export const site = {
   assuranceDecennale: null as null | { assureur: string; contrat: string; zone?: string },
   profils: [] as string[], // fiche Google, Instagram, LinkedIn...
 };
+
+/** Tant que l'éditeur n'est pas renseigné, les mentions légales restent hors des moteurs. */
+export const mentionsPretes = Boolean(site.raisonSociale && site.siret);
 
 export const absolu = (chemin: string) => `${site.url}${chemin}`;
 

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { pages } from "@/content/arborescence";
 import { articles } from "@/content/conseils";
 import { fiches } from "@/content/fiches";
-import { absolu } from "@/content/site";
+import { absolu, mentionsPretes } from "@/content/site";
 
 const photos = new Map<string, string>([...fiches.map((f) => [f.chemin, f.photo[0]] as const), ...articles.map((a) => [a.chemin, a.photo[0]] as const)]);
 const dates = new Map(articles.map((a) => [a.chemin, a.date]));
@@ -11,7 +11,7 @@ const dates = new Map(articles.map((a) => [a.chemin, a.date]));
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absolu("/"), images: [absolu("/images/salle-a-manger-haussmannienne.webp")] },
-    ...pages.filter((p) => p.pret).map(({ chemin: c }) => ({
+    ...pages.filter((p) => p.pret && (mentionsPretes || p.chemin !== "/mentions-legales/")).map(({ chemin: c }) => ({
       url: absolu(c),
       ...(photos.has(c) && { images: [absolu(`/images/${photos.get(c)}.webp`)] }),
       ...(dates.has(c) && { lastModified: dates.get(c) }),

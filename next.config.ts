@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 82] },
+  // Une seule adresse publique : l'adresse Vercel renvoie vers le domaine.
+  async redirects() {
+    const has = [{ type: "host" as const, value: "mosa-renov.vercel.app" }];
+    return [
+      { source: "/", has, destination: "https://mosarenov.fr/", permanent: true },
+      { source: "/:path*/", has, destination: "https://mosarenov.fr/:path*/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
