@@ -12,7 +12,7 @@ export const site = {
   /** Visible des moteurs en production. NEXT_PUBLIC_INDEXATION=non cache tout le site. */
   indexable: process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_INDEXATION !== "non",
   telephone: null as string | null, // format "+33612345678"
-  email: null as string | null,
+  email: "contact@mosarenov.fr",
   adresse: null as null | { rue: string; codePostal: string; ville: string },
   siret: null as string | null,
   /** Pour les mentions légales. */

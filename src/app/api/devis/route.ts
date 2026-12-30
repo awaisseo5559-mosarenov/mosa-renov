@@ -1,8 +1,10 @@
 import { appendFile, mkdir } from "node:fs/promises";
+import nodemailer from "nodemailer";
+import { site } from "@/content/site";
 
 /**
- * Demande de devis. Envoi par e-mail via Resend quand RESEND_API_KEY, DEVIS_DE et DEVIS_VERS
- * sont définis. En développement, la demande est écrite dans .demandes/devis.jsonl.
+ * Demande de devis, envoyée par la boîte du domaine (Hostinger) quand SMTP_PASSWORD est défini.
+ * En développement, sans mot de passe, la demande est écrite dans .demandes/devis.jsonl.
  */
 const essais = new Map<string, number[]>();
 
@@ -47,23 +49,29 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
   if (tropDEssais(ip)) return erreur("Plusieurs demandes viennent d’être envoyées. Réessayez dans dix minutes.", 429);
 
-  const { RESEND_API_KEY, DEVIS_DE, DEVIS_VERS, NODE_ENV } = process.env;
-  if (RESEND_API_KEY && DEVIS_DE && DEVIS_VERS) {
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: DEVIS_DE, to: [DEVIS_VERS], ...(d.email && { reply_to: d.email }),
+  const { SMTP_PASSWORD, SMTP_HOST = "smtp.hostinger.com", SMTP_PORT = "465", SMTP_USER = site.email, DEVIS_VERS = SMTP_USER, NODE_ENV } = process.env;
+  if (SMTP_PASSWORD) {
+    const boite = nodemailer.createTransport({
+      host: SMTP_HOST, port: Number(SMTP_PORT), secure: SMTP_PORT === "465", auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
+      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10_000,
+    });
+    try {
+      await boite.sendMail({
+        from: { name: `Site ${site.nom}`, address: SMTP_USER }, to: DEVIS_VERS, ...(d.email && { replyTo: d.email }),
         subject: question ? `Question de ${d.nom}` : `Devis : ${d.travaux || d.bien}, ${d.codePostal} (${d.nom})`,
         text: Object.entries(d).map(([k, v]) => `${k} : ${v || "non précisé"}`).join("\n"),
-      }),
-    }).catch(() => null);
-    return r?.ok ? Response.json({ ok: true }) : erreur("L’envoi a échoué de notre côté. Réessayez dans un instant.", 502);
+      });
+      return Response.json({ ok: true });
+    } catch (e) {
+      // Le code seul (EAUTH, ETIMEDOUT...) : jamais les coordonnées du client dans les journaux.
+      console.error("Envoi du devis impossible :", (e as { code?: string }).code ?? "inconnu");
+      return erreur(`L’envoi a échoué de notre côté. Écrivez-nous à ${site.email}.`, 502);
+    }
   }
   if (NODE_ENV !== "production") {
     await mkdir(".demandes", { recursive: true });
     await appendFile(".demandes/devis.jsonl", `${JSON.stringify({ date: new Date().toISOString(), ...d })}\n`);
     return Response.json({ ok: true });
   }
-  return erreur("Le formulaire n’est pas encore relié à une adresse e-mail.", 503);
+  return erreur(`Le formulaire est en cours d’installation. Écrivez-nous à ${site.email}.`, 503);
 }
