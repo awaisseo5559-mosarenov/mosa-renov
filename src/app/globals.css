@@ -392,32 +392,39 @@ p { text-wrap: pretty; }
 .devis { padding: var(--vide) var(--m); background: var(--craie); }
 .devis-tete { display: grid; gap: 0.85rem; margin-bottom: 1.75rem; align-content: start; }
 .devis-tete p { max-width: 34rem; font-size: 1.15rem; }
-.phrase { font: 400 clamp(1.25rem, 2.05vw, 1.95rem)/1.95 var(--texte); letter-spacing: -0.02em; max-width: 34em; text-wrap: wrap; }
-.phrase input, .phrase select { font: inherit; line-height: 1.15; letter-spacing: inherit; color: var(--trait); background: transparent; border: 0; border-bottom: 2px solid var(--trait); padding: 0 0.1em; max-width: 100%; transition: background 0.2s; }
-.phrase select { appearance: none; cursor: pointer; padding-right: 0.7em; background: no-repeat right 0.12em center / 0.36em url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231c3f94' stroke-width='1.8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E"); field-sizing: content; }
-.phrase option { font: 1rem/1.4 var(--texte); color: var(--encre); }
-.phrase input::placeholder { color: #66758a; opacity: 1; }
-.phrase input:hover, .phrase input:focus, .phrase select:hover { background-color: #e3e9f5; }
-.phrase .court { width: 2.9em; } .phrase .moyen { width: 4.2em; } .phrase .long { width: 9.5em; }
-.phrase input[type="email"] { width: 11em; }
-.phrase input[type="number"] { appearance: textfield; }
-.phrase input::-webkit-inner-spin-button { appearance: none; }
-.devis-message { display: block; max-width: 46rem; margin-top: 1.6rem; font-weight: 600; }
-.devis-message span { font-weight: 400; color: var(--gris); margin-left: 0.5rem; }
-.devis-message textarea { display: block; width: 100%; margin-top: 0.7rem; padding: 0.9rem 1rem; background: #fff; border: 1px solid var(--zinc); font-weight: 400; resize: vertical; }
-.devis-message textarea::placeholder { color: #5d6a77; }
-.devis-envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.8rem; }
+.devis-form { display: grid; gap: 1.5rem; }
+.devis-form fieldset { border: 0; min-width: 0; }
+.devis-form legend { font-weight: 600; margin-bottom: 0.6rem; }
+.devis-form small { font-size: 0.92rem; font-weight: 400; color: var(--gris); margin-left: 0.45rem; }
+.devis-form .pastilles { gap: 0.45rem; }
+.devis-form .pastilles span { padding: 0.55rem 0.95rem; }
+.devis-form .pastilles label:hover input:not(:checked) + span { background: #e3e9f5; }
+.pastilles--multi input:checked + span::after { content: ""; display: inline-block; width: 0.7rem; height: 0.38rem; margin: 0 0 0.22rem 0.55rem; border: solid #f0c48d; border-width: 0 0 2px 2px; rotate: -45deg; }
+.devis-champs { display: grid; grid-template-columns: 2fr 1fr; gap: 0.9rem; }
+.devis-champs label { display: block; font-weight: 600; font-size: 0.95rem; min-width: 0; }
+.devis-champs label:not(.devis-lieu, .devis-surface) { grid-column: 1 / -1; }
+.devis-champs :is(input, textarea) { display: block; width: 100%; margin-top: 0.35rem; padding: 0 0.9rem; height: 3.1rem; background: #fff; border: 1px solid var(--zinc); color: var(--encre); font: 400 1.05rem/1.4 var(--texte); transition: border-color 0.2s; }
+.devis-champs textarea { height: auto; min-height: 5.5rem; padding-block: 0.8rem; resize: vertical; }
+.devis-champs :is(input, textarea)::placeholder { color: #5d6a77; opacity: 1; }
+.devis-champs :is(input, textarea):hover { border-color: var(--trait); }
+.devis-champs input[type="number"] { appearance: textfield; }
+.devis-champs input::-webkit-inner-spin-button { appearance: none; }
+@media (max-width: 599px) { .devis-form .pastilles { gap: 0.4rem; } .devis-form .pastilles span { padding: 0.6rem 0.7rem; font-size: 0.95rem; } }
+@media (min-width: 700px) {
+  .devis-champs { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .devis-champs .devis-lieu { grid-column: span 4; } .devis-champs .devis-surface { grid-column: span 2; }
+  .devis-champs label:not(.devis-lieu, .devis-surface, .devis-message) { grid-column: span 2; }
+}
+.devis-envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 .devis-envoi .mention { max-width: 25rem; }
 .piege { position: absolute; left: -100vw; width: 1px; height: 1px; opacity: 0; }
 .erreur { margin-top: 1.2rem; font-weight: 600; color: #a3271c; }
 .devis-merci { font: 400 clamp(1.25rem, 2vw, 1.9rem)/1.45 var(--texte); letter-spacing: -0.015em; max-width: 24em; color: var(--trait); outline: none; }
 
-/* Sur ordinateur, le titre à gauche et la phrase à remplir à droite : la largeur est utilisée. */
+/* Sur ordinateur, le titre à gauche et le formulaire à droite : la largeur est utilisée. */
 @media (min-width: 1000px) {
   .devis { display: grid; grid-template-columns: 1fr 1.6fr; column-gap: clamp(2.5rem, 4.5vw, 4.5rem); }
   .devis-tete { margin-bottom: 0; }
-  .devis .phrase { font-size: clamp(1.2rem, 1.62vw, 1.7rem); max-width: none; margin-top: -0.45em; }
-  .devis-message { max-width: none; }
 }
 
 /* Pied */
@@ -601,20 +608,20 @@ p { text-wrap: pretty; }
 .bouton-anim { text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 [data-anim="oui"] .si-non, :root:not([data-anim="oui"]) .si-oui { display: none; }
 
-/* Demande de devis en quatre champs, au pied de l'ouverture de chaque page. */
+/* Demande de devis courte, au pied de l'ouverture de chaque page. */
 .rapide { position: relative; z-index: 2; background: var(--trait); color: #fff; padding: 1.25rem var(--m) 1.1rem; }
 .rapide ::selection { background: #fff; color: var(--trait); }
 .rapide form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; align-items: end; }
 .rapide-tete { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1rem; }
 .rapide h2 { font-size: 1.75rem; line-height: 1.1; }
-.rapide-tete button { padding: 0.3rem 0; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+.rapide-tete p { font-size: 0.95rem; color: #d5def3; }
 .rapide label { display: grid; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; min-width: 0; }
 .rapide :is(input, select) { width: 100%; height: 3rem; padding: 0 0.8rem; background-color: #fff; color: var(--encre); border: 0; font-size: 1rem; font-weight: 400; }
 .rapide input::placeholder { color: #66758a; opacity: 1; }
 .rapide select { appearance: none; padding-right: 2rem; text-overflow: ellipsis; cursor: pointer; background: #fff no-repeat right 0.8rem center / 0.7rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231c3f94' stroke-width='1.8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E"); }
 .rapide .piege { width: 1px; height: 1px; padding: 0; }
 .rapide :focus-visible { outline: 3px solid #f0c48d; outline-offset: 0; }
-.rapide-nom, .rapide-large, .rapide .bouton { grid-column: 1 / -1; }
+.rapide-nom, .rapide-mail, .rapide-projet, .rapide .bouton { grid-column: 1 / -1; }
 .rapide .bouton { min-height: 3rem; background: var(--encre); }
 .rapide .bouton::before { background: #f0c48d; }
 .rapide .bouton:hover { color: var(--encre); }
@@ -625,14 +632,13 @@ p { text-wrap: pretty; }
 @media (max-width: 899px) { .rapide-travaux { grid-column: 1 / -1; } .rapide-cp { grid-column: 1; } .rapide-nom { grid-column: 1 / -1; order: 0; } .rapide-cp + .rapide-nom { grid-column: 2; } .rapide-tel { grid-column: 1 / -1; } }
 @media (min-width: 900px) {
   .rapide { padding-block: 1.15rem 0.9rem; }
-  .rapide form { grid-template-columns: 1.15fr 0.6fr 1fr 1fr auto; gap: 0.5rem 0.9rem; }
-  .rapide-question { grid-template-columns: 1.75fr 1fr 1fr auto !important; }
-  .rapide-nom, .rapide-large, .rapide .bouton { grid-column: auto; }
+  .rapide form { grid-template-columns: repeat(4, 1fr); gap: 0.7rem 0.9rem; }
+  .rapide-nom, .rapide-mail, .rapide .bouton { grid-column: auto; }
+  .rapide-projet { grid-column: span 2; }
 }
 @media (min-width: 1240px) {
-  .rapide form { grid-template-columns: minmax(13rem, auto) 1.2fr 0.6fr 1fr 1fr auto; column-gap: 1rem; }
-  .rapide-question { grid-template-columns: minmax(13rem, auto) 1.8fr 1fr 1fr auto !important; }
-  .rapide-tete { grid-column: 1; grid-row: 1; display: grid; justify-items: start; align-self: end; padding-right: 1.5rem; }
+  .rapide form { grid-template-columns: minmax(13rem, auto) repeat(4, 1fr); column-gap: 1rem; }
+  .rapide-tete { grid-column: 1; grid-row: 1 / span 2; display: grid; justify-items: start; align-self: start; padding: 1.2rem 1.5rem 0 0; }
   .rapide h2 { font-size: 1.9rem; }
   .rapide-pied { grid-column: 2 / -1; }
 }
@@ -1395,9 +1401,8 @@ p { text-wrap: pretty; }
 
 /* Questions fréquentes et contact, sur le gabarit des pages légales */
 @media (min-width: 1000px) {
-  .legal:not(.legal--faq, .legal--contact) .legal-corps { columns: 2; column-gap: clamp(2.5rem, 4.5vw, 4.5rem); margin-top: 2rem; }
-  .legal:not(.legal--faq, .legal--contact) .legal-corps section { break-inside: avoid; margin-top: 0; padding-bottom: 2rem; }
-  .legal--contact .legal-corps { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2.5rem, 4.5vw, 4.5rem); }
+  .legal:not(.legal--faq) .legal-corps { columns: 2; column-gap: clamp(2.5rem, 4.5vw, 4.5rem); margin-top: 2rem; }
+  .legal:not(.legal--faq) .legal-corps section { break-inside: avoid; margin-top: 0; padding-bottom: 2rem; }
 }
 .legal-corps .faq-themes ul { list-style: none; padding-left: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 2rem; }
 .faq-themes a { display: inline-block; padding: 0.45rem 0.9rem; border: 1px solid var(--zinc); border-radius: 2rem; font-size: 0.98rem; text-decoration: none; transition: border-color 0.2s, color 0.2s; }

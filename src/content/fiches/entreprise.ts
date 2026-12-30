@@ -107,7 +107,7 @@ export const devis = fiche({
   blocs: [
     { b: "outil", id: "lire", titre: "Votre devis est-il complet ?", texte: "Cochez ce que vous trouvez sur le devis reçu. Ce qui manque apparaît en rouge sur la feuille.", craie: true, note: "Les mentions attendues sur un devis de travaux chez un particulier. Aucun montant n’est affiché." },
     { b: "etapes", titre: "Du premier appel au devis signé", texte: "Ce qui se passe entre votre demande et le début du chantier.", liste: [
-      ["Votre demande", "Deux minutes", "Le formulaire en haut de page, ou la phrase à compléter en bas. Nous vous rappelons pour fixer une visite."],
+      ["Votre demande", "Deux minutes", "Le formulaire en haut de page, ou les choix à cocher en bas. Nous vous rappelons pour fixer une visite."],
       ["La visite", "Une heure environ", "Nous regardons le logement, l’immeuble et l’accès, et nous parlons de votre budget."],
       ["Le devis", "Une à trois semaines", "Poste par poste, avec des variantes quand il y a un choix à faire."],
       ["Les ajustements", "Autant qu’il faut", "On retire, on remplace, on décale : le devis bouge jusqu’à tomber juste."],

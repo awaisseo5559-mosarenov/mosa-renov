@@ -1,0 +1,46 @@
+/* Page contact : l'immeuble à gauche, la demande à droite. Les pièces choisies prennent leurs couleurs. */
+.rdv-tete { padding: 1.25rem var(--m) 0; }
+.rdv-tete .ariane { margin-bottom: 1.1rem; }
+.rdv-tete h1 { font-size: clamp(2.2rem, 9.6vw, 3.2rem); line-height: 1; }
+.rdv-tete > p { margin-top: 0.9rem; max-width: 32rem; }
+.rdv-tete > p a { color: var(--trait); font-weight: 600; }
+.rdv figure { margin: 0.75rem 0 0; }
+.rdv figure svg { display: block; width: 100%; height: 11rem; }
+.rdv .piece--peinte .peint { opacity: 1; transition: opacity 0.6s; }
+.rdv figcaption { padding: 0.6rem var(--m) 0.9rem; font-size: 0.95rem; color: var(--gris); }
+.rdv-form { background: #fff; padding: 1.75rem var(--m) 2.25rem; }
+.rdv-form h2 { font-size: clamp(1.7rem, 2.3vw, 2.2rem); margin-bottom: 1.25rem; }
+.rdv-reseaux { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.rdv-reseaux path { stroke: #2f6fd6; stroke-dasharray: 2600; stroke-dashoffset: 2600; transition: stroke-dashoffset 0.5s; }
+.rdv-reseaux path + path { stroke: #c2571a; }
+.rdv-reseaux.actif path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--lent); }
+/* À l'arrivée, les pièces s'allument l'une après l'autre : on comprend qu'elles se touchent. */
+@keyframes piece-eclat { 45% { opacity: 0.9; } }
+[data-anim="oui"] .rdv .piece:not(.piece--peinte) .peint { animation: piece-eclat 1s ease-in-out backwards; }
+.rdv .piece:nth-of-type(2) .peint { animation-delay: 0.3s !important; } .rdv .piece:nth-of-type(3) .peint { animation-delay: 0.45s !important; } .rdv .piece:nth-of-type(5) .peint { animation-delay: 0.6s !important; } .rdv .piece:nth-of-type(7) .peint { animation-delay: 0.75s !important; } .rdv .piece:nth-of-type(9) .peint { animation-delay: 0.9s !important; } .rdv .piece:nth-of-type(10) .peint { animation-delay: 1.05s !important; } .rdv .piece:nth-of-type(11) .peint { animation-delay: 1.2s !important; } .rdv .piece:nth-of-type(12) .peint { animation-delay: 1.35s !important; } .rdv .piece:nth-of-type(13) .peint { animation-delay: 1.5s !important; } .rdv .piece:nth-of-type(14) .peint { animation-delay: 1.65s !important; }
+
+.rdv + .coordination h2 { margin-bottom: clamp(1.5rem, 2.6vw, 2.5rem); }
+.rdv-liens { padding: var(--vide) var(--m); }
+.rdv-liens ul { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.rdv-liens li { border-top: 1px solid var(--zinc-clair); padding-top: 1rem; }
+.rdv-liens li a { font: 400 1.45rem/1.15 var(--titre); color: var(--trait); text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+.rdv-liens li p { margin-top: 0.4rem; }
+@media (min-width: 600px) { .rdv-liens ul { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2rem; } }
+@media (min-width: 1000px) {
+  .rdv { display: grid; grid-template-columns: 5fr 6fr; }
+  .rdv-gauche { position: sticky; top: var(--entete); align-self: start; height: calc(100svh - var(--entete)); min-height: 34rem; display: flex; flex-direction: column; }
+  .rdv-tete { padding: clamp(1.25rem, 3.4svh, 2.5rem) 2.5rem 0 var(--m); }
+  .rdv-tete h1 { font-size: clamp(2.4rem, min(3.7vw, 7.4svh), 4.2rem); }
+  .rdv figure { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 1rem; }
+  .rdv figure svg { flex: 1; min-height: 0; height: auto; padding: 0 2.5rem 0 var(--m); }
+  .rdv figcaption { padding: 0.5rem 2.5rem 1.1rem var(--m); }
+  .rdv-form { padding: clamp(1.5rem, 3.4svh, 2.5rem) var(--m) 2.5rem clamp(2rem, 3.4vw, 4rem); }
+  .rdv-liens ul { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 599px) {
+  .rdv-tete .ariane { margin-bottom: 0.8rem; }
+  .rdv figure svg { height: 7.5rem; }
+  .rdv figcaption { display: none; }
+  .rdv figure { margin-bottom: 0.9rem; }
+  .rdv-form { padding-top: 1.35rem; }
+}

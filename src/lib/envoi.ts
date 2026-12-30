@@ -12,7 +12,9 @@ export function useEnvoi() {
 
   async function envoyer(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const donnees = { ...Object.fromEntries(new FormData(e.currentTarget)), page: location.pathname };
+    const f = new FormData(e.currentTarget);
+    // Plusieurs travaux cochés partent dans une seule ligne.
+    const donnees = { ...Object.fromEntries([...new Set(f.keys())].map((k) => [k, f.getAll(k).join(", ")])), page: location.pathname };
     setEtat("envoi");
     try {
       const r = await fetch("/api/devis/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(donnees) });

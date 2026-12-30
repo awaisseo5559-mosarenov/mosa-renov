@@ -16,10 +16,10 @@ export default function Page() {
       </section>
       <section>
         <h2>Ce que nous recevons</h2>
-        <p>Seulement ce que vous écrivez dans le formulaire de devis ou de question :</p>
+        <p>Seulement ce que vous écrivez dans le formulaire de devis :</p>
         <ul>
-          <li>votre nom, et votre téléphone ou votre adresse e-mail ;</li>
-          <li>le code postal du chantier, le type de bien, la surface et les travaux envisagés ;</li>
+          <li>votre nom, votre téléphone et votre adresse e-mail ;</li>
+          <li>le code postal et la ville du chantier, le type de bien, la surface, les travaux envisagés et la date souhaitée ;</li>
           <li>votre message, et le résultat d’un outil du site si vous choisissez de le joindre ;</li>
           <li>la page depuis laquelle vous avez écrit, pour savoir de quel projet vous parlez.</li>
         </ul>

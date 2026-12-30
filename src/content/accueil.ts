@@ -355,5 +355,5 @@ export const faq = typo({
 
 export const devis = typo({
   titre: "Racontez-nous votre chantier",
-  texte: "Complétez la phrase, nous vous rappelons pour convenir d’une visite. Le devis est gratuit et ne vous engage à rien.",
+  texte: "Touchez ce qui vous correspond, laissez vos coordonnées, et nous vous rappelons pour convenir d’une visite. Le devis est gratuit et ne vous engage à rien.",
 });
