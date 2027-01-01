@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.nom, locale: "fr_FR", type: "website" },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
-  // Code fourni par Google Search Console, à renseigner au lancement. Absent : aucune balise.
-  ...(process.env.GOOGLE_SITE_VERIFICATION && { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }),
+  // Preuve de propriété pour Google Search Console. À garder : sans elle, l'accès est perdu.
+  verification: { google: "R-7QEXQ_kV0fXKGrwdM4Snc7l8YFl7GHBAZfyipc3c0" },
 };
 
 export const viewport: Viewport = { themeColor: "#eef1f2", colorScheme: "light" };
