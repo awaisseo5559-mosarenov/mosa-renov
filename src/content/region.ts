@@ -11,6 +11,10 @@ export const regions: Record<string, { titre: string; texte: string }> = typo({
     titre: "Et dans toute l’Île-de-France",
     texte: "Une meulière à Vincennes, un pavillon à Melun, des bureaux à La Défense ou un appartement à Versailles : nous travaillons dans les huit départements de la région. C’est là, hors de Paris, que se trouvent la plupart des maisons à agrandir, à isoler ou à surélever.",
   },
+  "/realisations/": {
+    titre: "Et votre chantier ?",
+    texte: "Nous travaillons à Paris et dans les sept autres départements d’Île-de-France, en appartement, en maison et en local professionnel. Choisissez le vôtre pour voir ce que l’on y rénove le plus souvent.",
+  },
   "/contact/": {
     titre: "Où nous venons vous voir",
     texte: "Dans les vingt arrondissements de Paris et dans toute l’Île-de-France. Choisissez votre département : sa page dit ce que l’on y rénove le plus et comment nous nous organisons pour y venir.",

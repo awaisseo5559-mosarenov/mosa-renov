@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Ariane from "@/components/Ariane";
 import { Depense, DevisComplet, ListeLiens, metaPage, PhotoOuverture, Presentation, Tete } from "@/components/Blocs";
+import VuSurChantier from "@/components/Chantier";
 import DevisRapide from "@/components/DevisRapide";
 import JsonLd from "@/components/JsonLd";
 import Questions from "@/components/Questions";
@@ -37,6 +38,7 @@ export default function DoucheItalienne() {
       </section>
 
       <Presentation bref={bref} />
+      <VuSurChantier chemin={chemin} />
 
       <section className="outil outil--craie" id="test">
         <Tete titre={test.titre} texte={test.texte} />

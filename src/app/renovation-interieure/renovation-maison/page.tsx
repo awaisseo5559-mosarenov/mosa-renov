@@ -4,6 +4,7 @@ import Titre from "@/components/Titre";
 import Image from "next/image";
 import Ariane from "@/components/Ariane";
 import { Depense, DevisComplet, ListeLiens, metaPage, PhotoOuverture, Presentation, TableAccords, Tete } from "@/components/Blocs";
+import VuSurChantier from "@/components/Chantier";
 import DevisRapide from "@/components/DevisRapide";
 import FacadesMaison from "@/components/FacadesMaison";
 import JsonLd from "@/components/JsonLd";
@@ -35,6 +36,7 @@ export default function RenovationMaison() {
       </section>
 
       <Presentation bref={bref} />
+      <VuSurChantier chemin={chemin} />
 
       <section className="coupe" id="ordre">
         <div className="coupe-tete"><h2>{ordre.titre}</h2><p>{ordre.texte}</p></div>

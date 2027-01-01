@@ -8,6 +8,7 @@ import { preload } from "react-dom";
 import Ariane from "@/components/Ariane";
 import { Depense } from "@/components/Blocs";
 import Devis from "@/components/Devis";
+import VuSurChantier from "@/components/Chantier";
 import DevisRapide from "@/components/DevisRapide";
 import DoucheCouches from "@/components/DoucheCouches";
 import JsonLd from "@/components/JsonLd";
@@ -63,6 +64,8 @@ export default function RenovationSalleDeBain() {
         <p className="grand">{bref.texte}</p>
         <dl>{bref.reperes.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </section>
+
+      <VuSurChantier chemin={chemin} />
 
       <section className="coupe" id="etancheite">
         <div className="coupe-tete"><h2>{couches.titre}</h2><p>{couches.texte}</p></div>

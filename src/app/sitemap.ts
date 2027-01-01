@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { pages } from "@/content/arborescence";
 import { articles } from "@/content/conseils";
+import { photos as chantiers } from "@/content/chantiers";
 import { fiches } from "@/content/fiches";
 import { absolu, mentionsPretes } from "@/content/site";
 
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pages.filter((p) => p.pret && (mentionsPretes || p.chemin !== "/mentions-legales/")).map(({ chemin: c }) => ({
       url: absolu(c),
       ...(photos.has(c) && { images: [absolu(`/images/${photos.get(c)}.webp`)] }),
+      ...(c === "/realisations/" && { images: Object.keys(chantiers).map((n) => absolu(`/images/chantiers/${n}.webp`)) }),
       ...(dates.has(c) && { lastModified: dates.get(c) }),
     })),
   ];

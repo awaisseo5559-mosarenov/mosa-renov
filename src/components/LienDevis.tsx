@@ -22,7 +22,6 @@ export default function LienDevis({ className, children }: { className?: string;
           return;
         }
         cible.scrollIntoView({ behavior: animationsActives() ? "smooth" : "auto" });
-        history.replaceState(null, "", "#devis");
       }}
     >
       {children}

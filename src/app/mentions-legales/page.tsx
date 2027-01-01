@@ -49,7 +49,7 @@ export default function Page() {
       <section>
         <h2>Les textes et les images</h2>
         <p>Les textes, les illustrations et les outils de ce site ont été écrits et dessinés pour {site.nom}. Vous pouvez en citer de courts passages en indiquant la source et un lien vers la page. Pour toute autre reprise, demandez-nous d’abord.</p>
-        <p>Les photographies viennent de la banque d’images Unsplash et sont utilisées selon sa licence. Elles illustrent des lieux et des intérieurs : ce ne sont pas des chantiers de {site.nom}, sauf mention contraire.</p>
+        <p>Les photos de la page <Link href="/realisations/">Nos chantiers en photos</Link>, reprises dans les sections « vu sur nos chantiers », appartiennent à {site.nom}. Les autres photographies viennent de la banque d’images Unsplash et sont utilisées selon sa licence : elles illustrent des lieux et des intérieurs, ce ne sont pas nos chantiers.</p>
         <p>La carte des arrondissements est tracée à partir des données ouvertes de la Ville de Paris, sous licence <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>.</p>
       </section>
       <section>

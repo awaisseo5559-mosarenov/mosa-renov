@@ -5,7 +5,7 @@ import BoutonAnim from "./BoutonAnim";
 
 const blocs = ["/renovation-interieure/", "/metiers/", "/renovation-exterieure/", "/extension-maison/"];
 const departements = enfants("/zones-intervention/");
-const projet = ["/devis-gratuit/", "/aides-financement/", "/garanties/", "/prix/", "/conseils/", "/faq/", "/contact/"];
+const projet = ["/devis-gratuit/", "/realisations/", "/aides-financement/", "/garanties/", "/prix/", "/conseils/", "/faq/", "/contact/"];
 
 export default function PiedDePage() {
   return (

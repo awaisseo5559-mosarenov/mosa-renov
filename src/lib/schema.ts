@@ -123,6 +123,20 @@ export const grapheContact = (p: Page, c: { titre: string; description: string }
   };
 };
 
+/** Page de photos : chaque image est décrite et rattachée à l'entreprise. */
+export const grapheGalerie = (p: Page, c: { titre: string; description: string }, images: { url: string; texte: string }[]) => {
+  const url = absolu(p.chemin);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      auteur(),
+      siteWeb(),
+      { "@type": ["CollectionPage", "ImageGallery"], "@id": `${url}#page`, url, name: c.titre, description: c.description, inLanguage: "fr-FR", isPartOf: { "@id": ID.site }, about: { "@id": ID.entreprise }, breadcrumb: { "@id": `${url}#ariane` }, image: images.map((i) => ({ "@type": "ImageObject", contentUrl: absolu(i.url), caption: i.texte, creator: { "@id": ID.entreprise } })) },
+      { ...ariane(p), "@id": `${url}#ariane` },
+    ],
+  };
+};
+
 type ContenuArticle = { titre: string; description: string; image: string; date: string; faq: { q: string; r: string }[] };
 
 /** Un conseil : article signé par l'entreprise, avec sa date et ses questions. */

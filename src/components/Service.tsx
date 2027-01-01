@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Ariane from "@/components/Ariane";
 import { DevisComplet, ListeLiens, PhotoOuverture, Presentation, TableAccords, Tete, type Accord, type Bref, type LienListe } from "@/components/Blocs";
+import VuSurChantier from "@/components/Chantier";
 import DevisRapide from "@/components/DevisRapide";
 import JsonLd from "@/components/JsonLd";
 import Questions, { type Question } from "@/components/Questions";
@@ -45,6 +46,7 @@ export default function Service({ c, decor, classe, ouverture = "", visuel, trav
         <DevisRapide travail={travail} />
       </section>
       <Presentation bref={c.bref} />
+      <VuSurChantier chemin={c.chemin} />
       {children}
       <Region chemin={c.chemin} />
       <Questions titre={c.faq.titre} liste={c.faq.liste} />

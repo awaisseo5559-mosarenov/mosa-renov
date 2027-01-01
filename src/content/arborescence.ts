@@ -180,6 +180,7 @@ export const pages: Page[] = [
   { chemin: "/conseils/planning-renovation-appartement/", nom: "Planning de rénovation", motCle: "planning rénovation appartement", pret: true },
   { chemin: "/conseils/dpe-location-travaux/", nom: "DPE et location", motCle: "dpe location", pret: true },
   { chemin: "/conseils/choisir-entreprise-renovation/", nom: "Choisir son entreprise de rénovation", motCle: "choisir entreprise rénovation", pret: true },
+  { chemin: "/realisations/", nom: "Nos chantiers en photos", motCle: "réalisations rénovation", pret: true },
   { chemin: "/contact/", nom: "Contact", motCle: "entreprise rénovation paris contact", pret: true },
   { chemin: "/faq/", nom: "Questions fréquentes", motCle: "rénovation questions", pret: true },
   { chemin: "/mentions-legales/", nom: "Mentions légales", motCle: "", pret: true },

@@ -13,6 +13,7 @@ const menu = [
   { nom: "Extérieur", chemin: "/renovation-exterieure/", colonnes: colonne("/renovation-exterieure/") },
   { nom: "Extension", chemin: "/extension-maison/", colonnes: colonne("/extension-maison/") },
   { nom: "Prix", chemin: "/prix/", colonnes: [] },
+  { nom: "Réalisations", chemin: "/realisations/", colonnes: [] },
   { nom: "Zones", chemin: "/zones-intervention/", colonnes: [] },
   { nom: "Conseils", chemin: "/conseils/", colonnes: [] },
 ];

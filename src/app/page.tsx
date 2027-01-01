@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { preload } from "react-dom";
 import Carte from "@/components/Carte";
+import VuSurChantier from "@/components/Chantier";
 import Coupe from "@/components/Coupe";
 import Devis from "@/components/Devis";
 import DevisRapide from "@/components/DevisRapide";
@@ -60,6 +61,8 @@ export default function Accueil() {
         <div className="tete-double"><h2>{metiers.titre}</h2><p>{metiers.texte} <Link href="/metiers/">Voir qui fait quoi</Link></p></div>
         <Metiers liste={metiers.liste.map((m) => ({ ...m, nom: page(m.chemin).nom, sous: enfants(m.chemin) }))} />
       </section>
+
+      <VuSurChantier chemin="/" />
 
       <section className="planning" id="deroulement"><Planning /></section>
 
