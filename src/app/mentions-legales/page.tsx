@@ -9,7 +9,7 @@ export const metadata = { ...metaPage({ titre: "Mentions légales | Mosa Renov",
 export default function Page() {
   const a = site.adresse;
   return (
-    <Legal chemin={C} titre="Mentions légales" maj="17 décembre 2026" chapo="Qui édite ce site, qui l’héberge, et ce que vous pouvez en faire. Ces informations sont demandées par la loi pour la confiance dans l’économie numérique.">
+    <Legal chemin={C} titre="Mentions légales" maj="1er janvier 2027" chapo="Qui édite ce site, qui l’héberge, et ce que vous pouvez en faire. Ces informations sont demandées par la loi pour la confiance dans l’économie numérique.">
       <section>
         <h2>L’éditeur du site</h2>
         <dl>
@@ -50,6 +50,7 @@ export default function Page() {
         <h2>Les textes et les images</h2>
         <p>Les textes, les illustrations et les outils de ce site ont été écrits et dessinés pour {site.nom}. Vous pouvez en citer de courts passages en indiquant la source et un lien vers la page. Pour toute autre reprise, demandez-nous d’abord.</p>
         <p>Les photographies viennent de la banque d’images Unsplash et sont utilisées selon sa licence. Elles illustrent des lieux et des intérieurs : ce ne sont pas des chantiers de {site.nom}, sauf mention contraire.</p>
+        <p>La carte des arrondissements est tracée à partir des données ouvertes de la Ville de Paris, sous licence <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>.</p>
       </section>
       <section>
         <h2>Les liens et les informations</h2>

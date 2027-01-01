@@ -35,7 +35,6 @@ export default function PiedDePage() {
         <Link href="/mentions-legales/">Mentions légales</Link>
         <Link href="/politique-de-confidentialite/">Confidentialité</Link>
         <BoutonAnim className="pied-anim" />
-        <p className="credits">Carte : Ville de Paris, licence ODbL. Photos d’illustration : Unsplash.</p>
       </div>
     </footer>
   );
